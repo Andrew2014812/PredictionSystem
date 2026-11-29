@@ -9,3 +9,17 @@ date,league,home_team,away_team,match_id,waiting_predictions,waiting_markets,rea
 2026-11-21,SC1,Dunfermline,Morton,SC1-20261121-dunfermline-morton,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_-0.5, HANDICAP_-2.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-12
 2026-11-21,SC3,Spartans,Dumbarton,SC3-20261121-spartans-dumbarton,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_-1.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-12
 2026-11-26,E2,Doncaster,Huddersfield,E2-20261126-doncaster-huddersfield,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5",no result from any source yet,,False,False,,2026-12-17
+2026-11-27,B1,Oud-Heverlee Leuven,Kortrijk,B1-20261127-oud-heverlee-leuven-kortrijk,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",no result from any source yet,,False,False,,2026-12-18
+2026-11-27,D1,Werder Bremen,M'gladbach,D1-20261127-werder-bremen-m-gladbach,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_-1.5, TOTAL_2.5",no result from any source yet,,False,False,,2026-12-18
+2026-11-27,D2,Bochum,Darmstadt,D2-20261127-bochum-darmstadt,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",no result from any source yet,,False,False,,2026-12-18
+2026-11-27,D2,Heidenheim,Nurnberg,D2-20261127-heidenheim-nurnberg,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5",no result from any source yet,,False,False,,2026-12-18
+2026-11-27,E0,Nott'm Forest,Chelsea,E0-20261127-nott-m-forest-chelsea,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",no result from any source yet,,False,False,,2026-12-18
+2026-11-27,E1,Southampton,Middlesbrough,E1-20261127-southampton-middlesbrough,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5",no result from any source yet,,False,False,,2026-12-18
+2026-11-27,F1,Brest,Paris FC,F1-20261127-brest-paris-fc,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",no result from any source yet,,False,False,,2026-12-18
+2026-11-27,I1,Venezia,Bologna,I1-20261127-venezia-bologna,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",no result from any source yet,,False,False,,2026-12-18
+2026-11-27,N1,Groningen,Willem II,N1-20261127-groningen-willem-ii,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5",no result from any source yet,,False,False,,2026-12-18
+2026-11-27,P1,Maritimo,Nacional,P1-20261127-maritimo-nacional,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_1.5, TOTAL_2.5",no result from any source yet,,False,False,,2026-12-18
+2026-11-27,SP1,Levante,Santander,SP1-20261127-levante-santander,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",no result from any source yet,,False,False,,2026-12-18
+2026-11-27,SP2,Leganes,Sabadell,SP2-20261127-leganes-sabadell,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_1.5, TOTAL_2.5",no result from any source yet,,False,False,,2026-12-18
+2026-11-27,T1,Alanyaspor,Konyaspor,T1-20261127-alanyaspor-konyaspor,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_1.5, TOTAL_2.5",no result from any source yet,,False,False,,2026-12-18
+2026-11-27,T1,Rizespor,Kasimpasa,T1-20261127-rizespor-kasimpasa,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",no result from any source yet,,False,False,,2026-12-18
