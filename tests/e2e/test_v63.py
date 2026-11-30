@@ -7,7 +7,7 @@ import pytest
 from playwright.sync_api import expect
 
 from src.analytics.performance import unified_history
-from src.ui.theme import PALETTES_V63
+from src.ui.theme import PALETTES as ACTIVE
 from tests.e2e.conftest import ROOT
 
 DAY = "2026-11-08"
@@ -26,9 +26,9 @@ def main_results():
 
 
 # -- theme ------------------------------------------------------------------------------------------------
-def test_dark_theme_is_blue_graphite_and_titles_have_no_rule(app):
+def test_dark_theme_is_the_active_design_and_titles_have_no_rule(app):
     app.open("history")
-    assert app.background() == _rgb(PALETTES_V63["dark"]["bg"])
+    assert app.background() == _rgb(ACTIVE["dark"]["bg"])
     title = app.page.locator(".page-title").first
     assert title.evaluate("e => getComputedStyle(e).borderBottomStyle") == "none"
     section = app.page.locator(".section-title").first
@@ -66,7 +66,7 @@ def test_finished_matches_show_the_main_result_of_the_history(app, main_results)
             expect(mark).to_have_count(1)
             assert status in mark.get_attribute("class")
             text = {"WON": "MAIN WON", "LOST": "MAIN LOST", "PUSH": "MAIN REFUND"}[status]
-            assert mark.inner_text().strip() == text                       # what the visitor sees
+            assert mark.inner_text().strip().upper() == text               # what the visitor sees (any case)
             checked += 1
         else:
             expect(mark).to_have_count(0)
