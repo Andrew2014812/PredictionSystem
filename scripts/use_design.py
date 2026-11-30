@@ -4,6 +4,7 @@
     python scripts/use_design.py v6.1    # the v6.1 look (graphite-green, IBM Plex Sans + Source Sans 3)
     python scripts/use_design.py v6.2    # the v6.2 look (neutral, calmer green, opaque secondary text)
     python scripts/use_design.py v6.3    # the v6.3 look (blue-graphite dark theme, flags, no title rules)
+    python scripts/use_design.py v6.4    # the v6.4 look (editorial sports style, scoreboard yellow, Barlow)
 
 It sets ``UI_DESIGN`` in src/config.py and the widget colours of ``.streamlit/config.toml`` (Streamlit reads
 them at start-up, so restart a local server; Streamlit Cloud redeploys after the push). Without editing
@@ -23,6 +24,8 @@ WIDGET_COLOURS = {
              "textColor": "#e6e9ea", "borderColor": "#353c40"},
     "v6.3": {"primaryColor": "#127a63", "backgroundColor": "#0d1722", "secondaryBackgroundColor": "#14212f",
              "textColor": "#e4ebf2", "borderColor": "#2b3d50"},
+    "v6.4": {"primaryColor": "#f2c230", "backgroundColor": "#121417", "secondaryBackgroundColor": "#1a1d21",
+             "textColor": "#e8e9eb", "borderColor": "#30353b"},
 }
 
 
@@ -46,4 +49,4 @@ def use(name: str) -> None:
 
 
 if __name__ == "__main__":
-    use(sys.argv[1] if len(sys.argv) > 1 else "v6.3")
+    use(sys.argv[1] if len(sys.argv) > 1 else "v6.4")

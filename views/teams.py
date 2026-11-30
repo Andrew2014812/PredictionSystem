@@ -57,6 +57,7 @@ def _stat_grid(s: dict) -> str:
     return "<div class='st-grid'>" + "".join(cells) + "</div>"
 
 
+NEW_HEADER = {"v6.3", "v6.4"}                      # designs with the team header (tm-head)
 HOVER = "%{x|%d.%m.%Y}<br>%{fullData.name}: %{y:.2f}<extra></extra>"     # values: at most two decimals
 
 
@@ -113,7 +114,7 @@ def _ordinal(n: int) -> str:
 
 def _team_header(team: str, country: str, lg, season: int, tm: pd.DataFrame, row: pd.DataFrame, n_teams: int) -> None:
     """v6.3 header: badge, name, flag · league · season, last five results and the table position."""
-    if design_name() != "v6.3":                        # earlier designs keep their header (rollback)
+    if design_name() not in NEW_HEADER:                 # earlier designs keep their header (rollback)
         st.html(f"<div class='match-header'><div class='mh-meta'><span>{esc(country_label(lg.country))} · "
                 f"{esc(league_name(lg.code))}</span><span>{t('Season')} {config.season_label(season)}</span></div>"
                 f"<div class='mh-team' style='margin-top:.5rem;display:flex;align-items:center;gap:.6rem'>"
@@ -166,7 +167,7 @@ def render() -> None:
     _team_header(team, country, lg, season, tm, row, len(table))
     if not row.empty:
         r = row.iloc[0]
-        position = [] if design_name() == "v6.3" else [(t("League position"), f"{r['Pos']}", t("of {n}", n=len(table)))]
+        position = [] if design_name() in NEW_HEADER else [(t("League position"), f"{r['Pos']}", t("of {n}", n=len(table)))]
         kpi_row(position + [(t("Points"), f"{r['Pts']}", t("{n} played", n=r["P"])),
                  (t("W-D-L"), f"{r['W']}-{r['D']}-{r['L']}", ""),
                  (t("Goals"), f"{r['GF']}:{r['GA']}", f"{t('GD')} {r['GD']:+d}")])
