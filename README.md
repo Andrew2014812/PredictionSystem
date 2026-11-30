@@ -381,6 +381,17 @@ British English to it; dates stay DD.MM.YYYY).
   insert the page styles into the first HTML, so even Streamlit's own start-up screen never shows). The hosting
   is not changed without the owner's decision.
 
+### Design v6.4 (v6.4)
+
+- **Design v6.4** (default) moves away from the generic dashboard look: a near-black graphite background (#121417)
+  and a warm off-white light theme (#f6f5f1); one signature colour, scoreboard yellow (#f2c230, dark ochre for text in
+  the light theme), with green / red kept only for won / lost; Barlow for text and Barlow Condensed for headings,
+  scores and key numbers; sentence case instead of small letter-spaced capitals; flat blocks with square corners
+  and no gradients (Main / Risk / explanation cards marked by a coloured top edge); key figures as a scoreboard row;
+  matches as rows of a fixtures list under a league band; a text-only top menu; the selected controls in yellow
+  with dark text. Every text keeps ≥ 4.5:1 in both themes (`reports/v6_3/data/contrast_v64.json`).
+  Rollback: `python scripts/use_design.py v6.3` (or the secret `FP_DESIGN=v6.3`).
+
 ### Design v6.3 (v6.3)
 
 - **Design v6.3** (default): a deeper blue-graphite dark theme (#0d1722, surfaces #14212f / #1a2a3b) with a
