@@ -58,9 +58,10 @@ def test_the_v61_design_uses_its_fonts_and_colours(app):
     title_font = app.page.evaluate("getComputedStyle(document.querySelector('.page-title')).fontFamily")
     body_font = app.page.evaluate("getComputedStyle(document.querySelector('.kpi .label')).fontFamily")
     weight = app.page.evaluate("getComputedStyle(document.querySelector('.page-title')).fontWeight")
-    assert "IBM Plex Sans" in title_font and "Source Sans 3" in body_font
-    assert int(weight) <= 700                                                 # lighter than v6's 800
     from src.ui.theme import design
+    head, body = (design()[k].split(",")[0].strip("' ") for k in ("head", "body"))   # the active design's fonts
+    assert head in title_font and body in body_font
+    assert int(weight) <= 700                                                 # lighter than v6's 800
     bg = design()["palettes"]["dark"]["bg"].lstrip("#")                      # the active design's (v6.2 since 11.2026)
     assert app.background() == "rgb({}, {}, {})".format(*(int(bg[i:i + 2], 16) for i in (0, 2, 4)))
     assert app.background() != "rgb(11, 17, 32)"                              # not v6's navy
