@@ -390,7 +390,11 @@ British English to it; dates stay DD.MM.YYYY).
   and no gradients (Main / Risk / explanation cards marked by a coloured top edge); key figures as a scoreboard row;
   matches as rows of a fixtures list under a league band; a text-only top menu; the selected controls in yellow
   with dark text. Every text keeps ≥ 4.5:1 in both themes (`reports/v6_3/data/contrast_v64.json`).
-  Rollback: `python scripts/use_design.py v6.3` (or the secret `FP_DESIGN=v6.3`).
+  The football mark and the tab icon are recoloured to match (a yellow ball with graphite patches,
+  `assets/footpredict-mark-v64-*.svg`, `assets/favicon-v64*`). **v6.4g** is the same design with the logo's green
+  (#16a34a, dark text on it) as the signature colour and the original green mark: `python scripts/use_design.py
+  v6.4g` (contrast `reports/v6_3/data/contrast_v64g.json`). Rollback: `python scripts/use_design.py v6.3` (or the
+  secret `FP_DESIGN=v6.3`).
 
 ### Design v6.3 (v6.3)
 
