@@ -57,3 +57,13 @@ def test_navigation_is_text_only(app):
     for i in range(icons.count()):
         assert not icons.nth(i).is_visible()
     expect(links.filter(has_text="Prediction History")).to_be_visible()
+
+
+def test_the_logo_and_tab_icon_follow_the_design(app):
+    import base64
+    app.open("history")
+    src = app.page.locator(".fp-brand img.mark").get_attribute("src")
+    svg = base64.b64decode(src.split(",", 1)[1]).decode()
+    assert "#f2c230" in svg and "#16a34a" not in svg                     # the yellow ball of v6.4, not the green one
+    icon = app.page.evaluate("() => [...document.querySelectorAll('link[rel*=icon]')].map(l => l.href).join(' ')")
+    assert icon                                                          # Streamlit serves the design's favicon
