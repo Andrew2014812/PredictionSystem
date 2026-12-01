@@ -5,7 +5,8 @@ stylesheet only uses ``var(--...)``, so a design is switched without touching th
 
 * ``"v6.4"`` (default): editorial sports look — near-black graphite, scoreboard yellow as the one signature colour,
   Barlow / Barlow Condensed, sentence case, flat square-cornered blocks, matches as a fixtures list, text-only
-  navigation; rollback: ``python scripts/use_design.py v6.3``;
+  navigation, the football mark recoloured to match (yellow ball); rollback: ``python scripts/use_design.py v6.3``;
+* ``"v6.4g"``: the v6.4 design with the logo's green as the signature colour and the original green mark;
 * ``"v6.3"``: deep blue-graphite dark theme with a teal-green accent and gold Risk, the v6.2 light theme,
   no rules under titles, flags next to league names; rollback: ``python scripts/use_design.py v6.2``;
 * ``"v6.2"``: neutral grey dark theme, opaque secondary text, rules under titles;
@@ -309,6 +310,15 @@ button[kind="primary"] p, [data-testid="stBaseButton-primary"] p, [data-testid="
 .st-key-fp_home:focus-within { outline-color: var(--accent-fill); }
 """
 
+# v6.4g: the same editorial design with the logo's green as the signature colour instead of the yellow (the
+# original green football mark is kept). Green fills carry dark text (white on #16a34a would be only 3.3:1).
+PALETTES_V64G = {
+    "dark": {**PALETTES_V64["dark"], "accent": "#3ecf7a", "accent-fill": "#16a34a",
+             "accent-soft": "rgba(62,207,122,.12)"},
+    "light": {**PALETTES_V64["light"], "accent": "#166534", "accent-fill": "#16a34a",
+              "accent-soft": "rgba(22,163,74,.14)"},
+}
+
 DESIGNS = {
     "v6": {"palettes": PALETTES_V6, "body": "'Inter', sans-serif", "head": "'Inter', sans-serif",
            "fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
@@ -332,8 +342,16 @@ DESIGNS = {
              "head": "'Barlow Condensed', 'Barlow', sans-serif",
              "fonts": "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700"
                       "&family=Barlow+Condensed:wght@500;600;700&display=swap",
-             "w_heavy": 700, "w_title": 700, "size": "1.02rem", "widgets_dark": True, "extra_css": V64_CSS},
+             "w_heavy": 700, "w_title": 700, "size": "1.02rem", "widgets_dark": True, "extra_css": V64_CSS,
+             "logo": "footpredict-mark-v64", "favicon": "favicon-v64-48.png"},
+    "v6.4g": {"palettes": PALETTES_V64G, "body": "'Barlow', 'Source Sans 3', sans-serif",
+              "head": "'Barlow Condensed', 'Barlow', sans-serif",
+              "fonts": "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700"
+                       "&family=Barlow+Condensed:wght@500;600;700&display=swap",
+              "w_heavy": 700, "w_title": 700, "size": "1.02rem", "widgets_dark": True, "extra_css": V64_CSS},
 }
+LOGO = "footpredict-mark"            # assets/<logo>-<theme>.svg unless a design names its own
+FAVICON = "favicon-48.png"
 DEFAULT_DESIGN = "v6.4"
 
 

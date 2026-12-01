@@ -9,10 +9,11 @@ import streamlit as st
 from src.ui.data import data_status
 from src.ui.i18n import t
 from src.ui.prefs import init_prefs, top_bar
+from src.ui.theme import FAVICON, design
 
 logging.basicConfig(level=logging.WARNING)
 
-st.set_page_config(page_title="FootPredict", page_icon="assets/favicon-48.png", layout="wide",
+st.set_page_config(page_title="FootPredict", page_icon=f"assets/{design().get('favicon', FAVICON)}", layout="wide",
                    initial_sidebar_state="collapsed")
 init_prefs()
 
