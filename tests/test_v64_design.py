@@ -31,3 +31,8 @@ def test_the_green_variant_uses_the_logo_green():
     assert T.PALETTES_V64G["dark"]["accent-fill"] == T.PALETTES_V64G["light"]["accent-fill"] == "#16a34a"
     assert "#16a34a" in (ASSETS / "footpredict-mark-dark.svg").read_text()
     assert "#f2c230" in (ASSETS / "footpredict-mark-v64-dark.svg").read_text()
+
+
+def test_designs_from_v63_on_have_the_new_team_header():
+    assert [n for n, d in T.DESIGNS.items() if d.get("team_header")] == ["v6.3", "v6.4", "v6.4g"]
+    assert T.DEFAULT_DESIGN == "v6.4g"

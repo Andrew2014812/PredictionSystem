@@ -337,18 +337,20 @@ DESIGNS = {
              "head": "'IBM Plex Sans', sans-serif",
              "fonts": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700"
                       "&family=Source+Sans+3:wght@400;500;600;700&display=swap",
-             "w_heavy": 700, "w_title": 600, "size": "1.04rem", "widgets_dark": True, "extra_css": V63_CSS},
+             "w_heavy": 700, "w_title": 600, "size": "1.04rem", "widgets_dark": True, "extra_css": V63_CSS,
+             "team_header": True},
     "v6.4": {"palettes": PALETTES_V64, "body": "'Barlow', 'Source Sans 3', sans-serif",
              "head": "'Barlow Condensed', 'Barlow', sans-serif",
              "fonts": "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700"
                       "&family=Barlow+Condensed:wght@500;600;700&display=swap",
              "w_heavy": 700, "w_title": 700, "size": "1.02rem", "widgets_dark": True, "extra_css": V64_CSS,
-             "logo": "footpredict-mark-v64", "favicon": "favicon-v64-48.png"},
+             "logo": "footpredict-mark-v64", "favicon": "favicon-v64-48.png", "team_header": True},
     "v6.4g": {"palettes": PALETTES_V64G, "body": "'Barlow', 'Source Sans 3', sans-serif",
               "head": "'Barlow Condensed', 'Barlow', sans-serif",
               "fonts": "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700"
                        "&family=Barlow+Condensed:wght@500;600;700&display=swap",
-              "w_heavy": 700, "w_title": 700, "size": "1.02rem", "widgets_dark": True, "extra_css": V64_CSS},
+              "w_heavy": 700, "w_title": 700, "size": "1.02rem", "widgets_dark": True, "extra_css": V64_CSS,
+              "team_header": True},
 }
 LOGO = "footpredict-mark"            # assets/<logo>-<theme>.svg unless a design names its own
 FAVICON = "favicon-48.png"
