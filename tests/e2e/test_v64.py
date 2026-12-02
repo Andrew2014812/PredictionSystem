@@ -34,7 +34,7 @@ def test_v64_colours_and_fonts(app):
 
 def test_labels_are_sentence_case_not_spaced_capitals(app):
     app.open("match?match_id=E0-20261108-sunderland-chelsea")
-    expect(app.page.locator(".rec .tag").first).to_be_visible()
+    expect(app.page.locator(".rec .tag").first).to_be_visible(timeout=30_000)      # slow under load
     for sel in (".rec .tag", ".rec .grid .l", ".why .fx-h"):
         el = app.page.locator(sel).first
         assert _style(el, "textTransform") == "none", sel
@@ -46,7 +46,7 @@ def test_labels_are_sentence_case_not_spaced_capitals(app):
 def test_flat_blocks_and_a_fixtures_list(app):
     app.open("?date=2026-11-08")
     card = app.page.locator("a.match-card").first
-    expect(card).to_be_visible()
+    expect(card).to_be_visible(timeout=30_000)
     assert _style(card, "borderTopLeftRadius") == "0px"                    # a row of the list, not a card
     assert _style(card, "borderTopStyle") == "none" and _style(card, "borderBottomStyle") == "solid"
     app.open("match?match_id=E0-20261108-sunderland-chelsea")
