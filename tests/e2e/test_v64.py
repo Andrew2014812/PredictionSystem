@@ -21,8 +21,11 @@ def _style(locator, prop: str) -> str:
 def test_v64_colours_and_fonts(app):
     app.open("?date=2026-11-08")
     assert app.background() == _rgb(PAL["dark"]["bg"])
-    assert "Barlow Condensed" in _style(app.page.locator(".page-title").first, "fontFamily")
-    assert "Barlow" in _style(app.page.locator(".mc-teams").first, "fontFamily")
+    head, body = (design()[k].split(",")[0].strip("' ") for k in ("head", "body"))
+    assert head == body == "Rubik"
+    assert head in _style(app.page.locator(".page-title").first, "fontFamily")
+    assert body in _style(app.page.locator(".mc-teams").first, "fontFamily")
+    assert app.page.evaluate("document.fonts.check('600 16px Rubik')")             # the web font really loaded
     selected = app.page.locator('[data-testid="stBaseButton-primary"]').first
     assert _style(selected, "backgroundColor") == _rgb(PAL["dark"]["accent-fill"])
     app.open("?date=2026-11-08&theme=light")

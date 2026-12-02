@@ -5,7 +5,7 @@ stylesheet only uses ``var(--...)``, so a design is switched without touching th
 
 * ``"v6.4g"`` (default): the v6.4 design with the logo's green as the signature colour and the original green mark;
 * ``"v6.4"``: editorial sports look — near-black graphite, scoreboard yellow as the one signature colour,
-  Barlow / Barlow Condensed, sentence case, flat square-cornered blocks, matches as a fixtures list, text-only
+  Rubik, sentence case, flat square-cornered blocks, matches as a fixtures list, text-only
   navigation, the football mark recoloured to match (yellow ball); rollback: ``python scripts/use_design.py v6.3``;
 * ``"v6.3"``: deep blue-graphite dark theme with a teal-green accent and gold Risk, the v6.2 light theme,
   no rules under titles, flags next to league names; rollback: ``python scripts/use_design.py v6.2``;
@@ -213,8 +213,9 @@ table.lt td { padding-top: 5px; padding-bottom: 5px; vertical-align: middle; }
 """
 
 # v6.4: an editorial sports look instead of the generic dashboard one — near-black graphite, one signature colour
-# (scoreboard yellow; dark ochre for text in the light theme), green / red only for won / lost, a condensed face for
-# headings and numbers, sentence case instead of letter-spaced capitals, flat square-cornered blocks without
+# (scoreboard yellow; dark ochre for text in the light theme), green / red only for won / lost, Rubik for text,
+# headings and numbers (chosen by the owner over Barlow, Oswald, Saira and Titillium), sentence case instead of
+# letter-spaced capitals, flat square-cornered blocks without
 # gradients, matches as rows of a fixtures list, text-only navigation. Every text colour keeps >= 4.5:1.
 PALETTES_V64 = {
     "dark": {
@@ -243,8 +244,8 @@ PALETTES_V64 = {
 
 V64_CSS = V63_CSS + """
 /* ---- v6.4: editorial sports look -------------------------------------------------------------------------- */
-.page-title { font-size: 2.2rem; font-weight: 700; letter-spacing: 0; line-height: 1.05; }
-.section-title { font-size: 1.3rem; font-weight: 700; letter-spacing: .005em; margin-top: 1.7rem; }
+.page-title { font-size: 1.95rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+.section-title { font-size: 1.15rem; font-weight: 600; letter-spacing: 0; margin-top: 1.7rem; }
 .section-title::before { content: none !important; display: none !important; }
 .section-title .hint { font-family: var(--font-body); font-weight: 400; font-size: .85rem; }
 /* sentence case: no small capitals with letter spacing */
@@ -277,26 +278,26 @@ table.mkt th { font-size: .78rem; font-weight: 600; }
 /* key figures as a scoreboard row, not a row of boxes */
 .kpi { background: transparent !important; border: none !important; border-left: 2px solid var(--border) !important;
   border-radius: 0 !important; padding: .15rem 0 .15rem 1rem !important; }
-.kpi .value { font-family: var(--font-head) !important; font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.kpi .value { font-family: var(--font-head) !important; font-size: 1.6rem; font-weight: 600; line-height: 1.15; }
 /* matches: rows of a fixtures list under a league band */
-.league-head { background: var(--surface-2); margin: 1.3rem 0 0; padding: .5rem .8rem; font-size: 1rem;
-  font-family: var(--font-head); font-weight: 700; letter-spacing: .01em; }
+.league-head { background: var(--surface-2); margin: 1.3rem 0 0; padding: .5rem .8rem; font-size: .95rem;
+  font-family: var(--font-head); font-weight: 600; letter-spacing: 0; }
 .league-head .country { font-family: var(--font-body); font-size: .85rem; font-weight: 400; }
 a.match-card { border: none !important; border-bottom: 1px solid var(--border-soft) !important; border-radius: 0 !important;
   margin: 0 !important; background: transparent; padding: .7rem .8rem; }
 a.match-card:hover { background: var(--surface) !important; border-color: var(--border-soft) !important; }
 .mc-time, .mc-teams .team b, .mh-score, .rec .grid .v, .outcome .grid .v, .p3 b, .tm-head .tpos .v, .rec .pick,
 .mh-team { font-family: var(--font-head) !important; }
-.mc-time { font-size: 1.08rem; }
-.mc-teams .team b { font-size: 1.08rem; }
-.rec .pick { font-size: 1.55rem; }
+.mc-time { font-size: .98rem; }
+.mc-teams .team b { font-size: 1rem; }
+.rec .pick { font-size: 1.35rem; }
 .mc-time .st.ft { color: var(--muted); }
 /* the Main result: a small square tag */
 .mres { border-radius: 3px; padding: 1px 7px 1px 6px; font-size: .78rem; }
 .chip, .status { border-radius: 3px; }
 /* navigation: words only */
 [data-testid="stTopNavLink"] > span:first-child { display: none !important; }
-[data-testid="stTopNavLink"] p { font-size: 1.02rem !important; }
+[data-testid="stTopNavLink"] p { font-size: .95rem !important; }
 /* selected controls: ink on the signature yellow (both themes) */
 button[kind="primary"], [data-testid="stBaseButton-primary"], [data-testid="stBaseButton-segmented_controlActive"],
 [data-testid="stBaseButton-pills"][aria-checked="true"] { background: var(--accent-fill) !important;
@@ -339,17 +340,15 @@ DESIGNS = {
                       "&family=Source+Sans+3:wght@400;500;600;700&display=swap",
              "w_heavy": 700, "w_title": 600, "size": "1.04rem", "widgets_dark": True, "extra_css": V63_CSS,
              "team_header": True},
-    "v6.4": {"palettes": PALETTES_V64, "body": "'Barlow', 'Source Sans 3', sans-serif",
-             "head": "'Barlow Condensed', 'Barlow', sans-serif",
-             "fonts": "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700"
-                      "&family=Barlow+Condensed:wght@500;600;700&display=swap",
-             "w_heavy": 700, "w_title": 700, "size": "1.02rem", "widgets_dark": True, "extra_css": V64_CSS,
+    "v6.4": {"palettes": PALETTES_V64, "body": "'Rubik', 'Source Sans 3', sans-serif",
+             "head": "'Rubik', sans-serif",
+             "fonts": "https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap",
+             "w_heavy": 700, "w_title": 700, "size": "0.98rem", "widgets_dark": True, "extra_css": V64_CSS,
              "logo": "footpredict-mark-v64", "favicon": "favicon-v64-48.png", "team_header": True},
-    "v6.4g": {"palettes": PALETTES_V64G, "body": "'Barlow', 'Source Sans 3', sans-serif",
-              "head": "'Barlow Condensed', 'Barlow', sans-serif",
-              "fonts": "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700"
-                       "&family=Barlow+Condensed:wght@500;600;700&display=swap",
-              "w_heavy": 700, "w_title": 700, "size": "1.02rem", "widgets_dark": True, "extra_css": V64_CSS,
+    "v6.4g": {"palettes": PALETTES_V64G, "body": "'Rubik', 'Source Sans 3', sans-serif",
+              "head": "'Rubik', sans-serif",
+              "fonts": "https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap",
+              "w_heavy": 700, "w_title": 700, "size": "0.98rem", "widgets_dark": True, "extra_css": V64_CSS,
               "team_header": True},
 }
 LOGO = "footpredict-mark"            # assets/<logo>-<theme>.svg unless a design names its own

@@ -4,7 +4,7 @@
     python scripts/use_design.py v6.1    # the v6.1 look (graphite-green, IBM Plex Sans + Source Sans 3)
     python scripts/use_design.py v6.2    # the v6.2 look (neutral, calmer green, opaque secondary text)
     python scripts/use_design.py v6.3    # the v6.3 look (blue-graphite dark theme, flags, no title rules)
-    python scripts/use_design.py v6.4    # the v6.4 look (editorial sports style, scoreboard yellow, Barlow)
+    python scripts/use_design.py v6.4    # the v6.4 look (editorial sports style, scoreboard yellow, Rubik)
     python scripts/use_design.py v6.4g   # the v6.4 look with the logo's green instead of the yellow
 
 It sets ``UI_DESIGN`` in src/config.py and the widget colours of ``.streamlit/config.toml`` (Streamlit reads
