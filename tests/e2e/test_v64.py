@@ -1,9 +1,12 @@
-"""v6.4 browser checks: the editorial sports design — its own colours and fonts, sentence-case labels instead of
-letter-spaced capitals, flat blocks without gradients, matches as a fixtures list, text-only navigation and the
-signature yellow behind the selected controls."""
+"""v6.4 browser checks: the editorial sports design (green v6.4g by default, yellow v6.4) — its own colours and
+fonts, sentence-case labels instead of letter-spaced capitals, flat blocks without gradients, matches as a fixtures
+list, text-only navigation, the signature colour behind the selected controls and the matching logo."""
 from playwright.sync_api import expect
 
-from src.ui.theme import PALETTES_V64
+from src.ui.theme import design, design_name
+
+PAL = design()["palettes"]
+SIGNATURE = {"v6.4g": "#16a34a", "v6.4": "#f2c230"}
 
 
 def _rgb(hex_colour: str) -> str:
@@ -17,13 +20,13 @@ def _style(locator, prop: str) -> str:
 
 def test_v64_colours_and_fonts(app):
     app.open("?date=2026-11-08")
-    assert app.background() == _rgb(PALETTES_V64["dark"]["bg"])
+    assert app.background() == _rgb(PAL["dark"]["bg"])
     assert "Barlow Condensed" in _style(app.page.locator(".page-title").first, "fontFamily")
     assert "Barlow" in _style(app.page.locator(".mc-teams").first, "fontFamily")
     selected = app.page.locator('[data-testid="stBaseButton-primary"]').first
-    assert _style(selected, "backgroundColor") == _rgb(PALETTES_V64["dark"]["accent-fill"])
+    assert _style(selected, "backgroundColor") == _rgb(PAL["dark"]["accent-fill"])
     app.open("?date=2026-11-08&theme=light")
-    assert app.background() == _rgb(PALETTES_V64["light"]["bg"])
+    assert app.background() == _rgb(PAL["light"]["bg"])
 
 
 def test_labels_are_sentence_case_not_spaced_capitals(app):
@@ -64,6 +67,7 @@ def test_the_logo_and_tab_icon_follow_the_design(app):
     app.open("history")
     src = app.page.locator(".fp-brand img.mark").get_attribute("src")
     svg = base64.b64decode(src.split(",", 1)[1]).decode()
-    assert "#f2c230" in svg and "#16a34a" not in svg                     # the yellow ball of v6.4, not the green one
+    colour = SIGNATURE[design_name()]                                     # the logo matches the signature colour
+    assert colour in svg and not any(c in svg for c in SIGNATURE.values() if c != colour)
     icon = app.page.evaluate("() => [...document.querySelectorAll('link[rel*=icon]')].map(l => l.href).join(' ')")
     assert icon                                                          # Streamlit serves the design's favicon

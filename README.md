@@ -383,7 +383,8 @@ British English to it; dates stay DD.MM.YYYY).
 
 ### Design v6.4 (v6.4)
 
-- **Design v6.4** (default) moves away from the generic dashboard look: a near-black graphite background (#121417)
+- **Default: v6.4g**, the green variant described below (chosen by the owner on 02.12.2026).
+- **Design v6.4** moves away from the generic dashboard look: a near-black graphite background (#121417)
   and a warm off-white light theme (#f6f5f1); one signature colour, scoreboard yellow (#f2c230, dark ochre for text in
   the light theme), with green / red kept only for won / lost; Barlow for text and Barlow Condensed for headings,
   scores and key numbers; sentence case instead of small letter-spaced capitals; flat blocks with square corners
