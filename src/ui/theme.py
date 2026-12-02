@@ -3,10 +3,10 @@
 A design = colour palettes (dark, light), two font families and the heavy / title font weights. The
 stylesheet only uses ``var(--...)``, so a design is switched without touching the CSS:
 
-* ``"v6.4"`` (default): editorial sports look — near-black graphite, scoreboard yellow as the one signature colour,
+* ``"v6.4g"`` (default): the v6.4 design with the logo's green as the signature colour and the original green mark;
+* ``"v6.4"``: editorial sports look — near-black graphite, scoreboard yellow as the one signature colour,
   Barlow / Barlow Condensed, sentence case, flat square-cornered blocks, matches as a fixtures list, text-only
   navigation, the football mark recoloured to match (yellow ball); rollback: ``python scripts/use_design.py v6.3``;
-* ``"v6.4g"``: the v6.4 design with the logo's green as the signature colour and the original green mark;
 * ``"v6.3"``: deep blue-graphite dark theme with a teal-green accent and gold Risk, the v6.2 light theme,
   no rules under titles, flags next to league names; rollback: ``python scripts/use_design.py v6.2``;
 * ``"v6.2"``: neutral grey dark theme, opaque secondary text, rules under titles;
@@ -352,7 +352,7 @@ DESIGNS = {
 }
 LOGO = "footpredict-mark"            # assets/<logo>-<theme>.svg unless a design names its own
 FAVICON = "favicon-48.png"
-DEFAULT_DESIGN = "v6.4"
+DEFAULT_DESIGN = "v6.4g"
 
 
 def design_name() -> str:
@@ -372,7 +372,7 @@ def design() -> dict:
 
 
 # the active design's palettes (kept as a name: tests and older code read PALETTES)
-PALETTES = PALETTES_V64
+PALETTES = PALETTES_V64G
 
 def current_theme() -> str:
     return st.session_state.get("theme", "dark")

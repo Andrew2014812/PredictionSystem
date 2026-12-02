@@ -52,4 +52,4 @@ def use(name: str) -> None:
 
 
 if __name__ == "__main__":
-    use(sys.argv[1] if len(sys.argv) > 1 else "v6.4")
+    use(sys.argv[1] if len(sys.argv) > 1 else "v6.4g")
