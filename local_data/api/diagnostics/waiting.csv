@@ -1,6 +1,6 @@
 date,league,home_team,away_team,match_id,waiting_predictions,waiting_markets,reason,api_football_status,api_football_result,football_data_result,moved_to,void_after
 2026-11-14,E2,Doncaster,Leyton Orient,E2-20261114-doncaster-leyton-orient,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_+0.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-05
-2026-11-14,E2,Peterboro,Oxford,E2-20261114-peterboro-oxford,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-05
+2026-11-14,E2,Peterboro,Oxford,E2-20261114-peterboro-oxford,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,2026-12-05,2026-12-05
 2026-11-14,E2,Stevenage,Mansfield,E2-20261114-stevenage-mansfield,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_+0.5, TOTAL_1.5, TOTAL_2.5",postponed (API-Football PST),PST,False,False,,2026-12-05
 2026-11-14,E2,Wycombe,Huddersfield,E2-20261114-wycombe-huddersfield,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_+1.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-05
 2026-11-14,E3,Rotherham,Crawley Town,E3-20261114-rotherham-crawley-town,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_+0.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-05
