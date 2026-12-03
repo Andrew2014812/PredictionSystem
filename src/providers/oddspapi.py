@@ -39,7 +39,7 @@ log = logging.getLogger(__name__)
 
 PROVIDER = "oddspapi"
 UK = ZoneInfo("Europe/London")
-COOLDOWN = {"odds": 0.5, "fixture": 0.5, "fixtures": 2.0, "settlements": 2.0, "historical-odds": 5.0}
+COOLDOWN = {"odds": 0.5, "odds-by-tournaments": 1.0, "fixture": 0.5, "fixtures": 2.0, "settlements": 2.0, "historical-odds": 5.0}
 FREE = {"account", "historical-odds"}
 MIN_GAP = 0.35                # seconds between any two calls (the rate limit is not only per endpoint)
 MAX_ATTEMPTS = 4
@@ -101,6 +101,7 @@ class OddsPapi:
         self._last_call: dict[str, float] = {}
         self._last_any = 0.0
         self.quota_exhausted = False
+        self.forbidden_endpoints: set[str] = set()
         self.rate_limited = 0                      # 429 "please wait" answers seen in this run
 
     @property
@@ -136,6 +137,8 @@ class OddsPapi:
                 return cached, "cached"
         if self.quota_exhausted:
             return None, "quota"
+        if endpoint in self.forbidden_endpoints:
+            return None, "forbidden"
         billable = endpoint not in FREE
         if billable and not self.ledger.can_spend(1, run_budget):
             log.info("OddsPapi budget reached; skipping %s %s", endpoint, params)
@@ -173,6 +176,10 @@ class OddsPapi:
         diag.http(PROVIDER, status)
         if isinstance(status, int) and status >= 400 and status != 404:
             diag.error(PROVIDER, f"{endpoint} HTTP {status}")
+        if status == 403:
+            # An account/endpoint restriction does not clear during this run; never repeat it
+            # for every fixture (previously 147 requests and 13+ minutes were wasted).
+            self.forbidden_endpoints.add(endpoint)
         if status == 200:
             body = r.json()
             self.cache.put(url, params, body)
@@ -229,6 +236,32 @@ class OddsPapi:
         params = {"fixtureId": fixture_id, "bookmakers": ",".join(config.ODDSPAPI_BOOKMAKERS)}
         body, _ = self._get("odds", params, f"odds|{fixture_id}", now, run_budget)
         return body if isinstance(body, dict) else None
+
+    def odds_by_tournaments(self, tournament_ids: list[int], bookmaker: str, now: datetime,
+                            run_budget: int) -> list[dict]:
+        """Live pre-match odds, grouped by up to three tournaments (billable).
+        
+        The v4 endpoint takes ONE bookmaker, not a comma-separated list.
+        Responses may be a fixture list or a keyed fixture map; unknown shapes
+        are not guessed into prices.
+        """
+        if not tournament_ids or len(tournament_ids) > 3:
+            raise ValueError("Expected 1 to 3 tournament IDs")
+        params = {"tournamentIds": ",".join(str(x) for x in tournament_ids),
+                  "bookmakers": bookmaker, "verbosity": 3}
+        key = f"odds-by-tournaments|{bookmaker}|{params['tournamentIds']}|{now:%Y-%m-%d}"
+        body, _ = self._get("odds-by-tournaments", params, key, now, run_budget)
+        if isinstance(body, list):
+            return [x for x in body if isinstance(x, dict) and x.get("fixtureId")]
+        if isinstance(body, dict):
+            if body.get("fixtureId"):
+                return [body]
+            for field in ("fixtures", "data", "results"):
+                items = body.get(field)
+                if isinstance(items, list):
+                    return [x for x in items if isinstance(x, dict) and x.get("fixtureId")]
+            return [v for v in body.values() if isinstance(v, dict) and v.get("fixtureId")]
+        return []
 
     def historical_odds(self, fixture_id: str, now: datetime) -> dict | None:
         params = {"fixtureId": fixture_id, "bookmakers": ",".join(config.ODDSPAPI_BOOKMAKERS[:3])}
