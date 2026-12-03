@@ -343,7 +343,7 @@ def collect_oddspapi(resolve_names, registry: TeamRegistry, now, run_budget: int
                     if body is None:
                         continue
                     # Do not accept a fixture that started since the initial fixture listing.
-                    if row["kickoff_utc"] <= now.astimezone(timezone.utc):
+                    if row["kickoff_utc"] <= pd.Timestamp(now).tz_localize("Europe/London").tz_convert("UTC").to_pydatetime():
                         continue
                     rows = parse_oddspapi(body, omap, row["kickoff_utc"], quality)
                     if rows:
