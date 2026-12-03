@@ -1,0 +1,33 @@
+name: Check OddsPapi fix
+on:
+  push:
+    branches:
+      - fix/oddspapi-upcoming-odds-20261203
+  pull_request:
+    paths:
+      - src/config.py
+      - src/providers/collect.py
+      - src/providers/oddspapi.py
+      - tests/test_oddspapi.py
+      - .github/workflows/check-oddspapi.yml
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install project and tests
+        run: |
+          python -m pip install -r requirements.txt pytest
+      - name: Test OddsPapi, providers and Python syntax
+        run: |
+          python -m compileall -q src/providers/oddspapi.py src/providers/collect.py
+          python -m pytest -q tests/test_oddspapi.py tests/test_providers.py
