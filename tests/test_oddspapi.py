@@ -246,7 +246,7 @@ def test_grouped_upcoming_odds_use_current_endpoint_and_daily_cache(tmp_path, mo
     assert len(data) == 1 and data[0]["fixtureId"] == "fixture1"
     assert calls[0][0].endswith("/odds-by-tournaments")
     assert calls[0][1]["tournamentIds"] == "17,8"
-    assert calls[0][1]["bookmaker"] == "bet365"
+    assert calls[0][1]["bookmakers"] == "bet365"
     assert client.odds_by_tournaments([17, 8], "bet365", NOW, 8) == []
     assert len(calls) == 1
     with pytest.raises(ValueError):
