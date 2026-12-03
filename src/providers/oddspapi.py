@@ -33,7 +33,7 @@ import requests
 from .. import config
 from ..markets.markets import european_handicap_market, handicap_market, is_half_line
 from .cache import ApiCache
-from .ledger import CreditLedger
+from .ledger import CreditLedger, month_spent
 
 log = logging.getLogger(__name__)
 
@@ -140,9 +140,14 @@ class OddsPapi:
         if endpoint in self.forbidden_endpoints:
             return None, "forbidden"
         billable = endpoint not in FREE
-        if billable and not self.ledger.can_spend(1, run_budget):
-            log.info("OddsPapi budget reached; skipping %s %s", endpoint, params)
-            return None, "budget"
+        if billable:
+            # The free plan has a finite monthly quota. Account response may not
+            # expose remaining credits, so enforce an independent ledger cap too.
+            spent = month_spent(self.ledger.data, now.strftime("%Y-%m"))
+            if (spent >= config.ODDSPAPI_MONTHLY_REQUEST_CAP or
+                    not self.ledger.can_spend(1, run_budget)):
+                log.info("OddsPapi budget reached; skipping %s", endpoint)
+                return None, "budget"
         status, body = None, None
         for attempt in range(MAX_ATTEMPTS):
             self._wait(endpoint)
