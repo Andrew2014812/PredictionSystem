@@ -1,0 +1,80 @@
+name: Check OddsPapi fix
+on:
+  push:
+    branches:
+      - fix/oddspapi-upcoming-odds-20261203
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+    paths:
+      - src/config.py
+      - src/providers/collect.py
+      - src/providers/oddspapi.py
+      - tests/test_oddspapi.py
+      - .github/workflows/check-oddspapi.yml
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    if: github.event.action != 'edited'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install project and tests
+        run: python -m pip install -r requirements.txt pytest
+      - name: Test OddsPapi, providers and Python syntax
+        run: |
+          python -m compileall -q src/providers/oddspapi.py src/providers/collect.py
+          python -m pytest -q tests/test_oddspapi.py tests/test_providers.py
+
+  smoke:
+    name: Live API smoke (one request)
+    # Only the repository owner can deliberately trigger this by editing PR title.
+    # No PR source code is checked out, and the secret is never printed.
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.action == 'edited' &&
+      contains(github.event.pull_request.title, '[smoke-odds]') &&
+      github.actor == 'Andrew2014812' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: One authorized request to grouped current odds
+        env:
+          API_KEY: ${{ secrets.ODDSPAPI_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, sys, urllib.parse, urllib.request, urllib.error
+          key = os.environ.get("API_KEY", "")
+          if not key:
+              sys.exit("ODDSPAPI_KEY is missing from GitHub Actions secrets")
+          params = urllib.parse.urlencode({
+              "tournamentIds": "17", "bookmakers": "bet365", "verbosity": 3,
+              "apiKey": key,
+          })
+          url = "https://api.oddspapi.io/v4/odds-by-tournaments?" + params
+          try:
+              with urllib.request.urlopen(url, timeout=25) as response:
+                  status = response.status
+                  payload = json.load(response)
+          except urllib.error.HTTPError as exc:
+              sys.exit(f"OddsPapi HTTP {exc.code} (no key or request URL printed)")
+          except Exception as exc:
+              sys.exit(f"Transport/JSON failure: {type(exc).__name__} (no key printed)")
+          fixtures = payload if isinstance(payload, list) else (
+              [payload] if isinstance(payload, dict) and payload.get("fixtureId") else
+              payload.get("data", payload.get("fixtures", [])) if isinstance(payload, dict) else [])
+          if not isinstance(fixtures, list):
+              sys.exit(f"HTTP {status}, unexpected response structure")
+          priced = sum(bool(x.get("bookmakerOdds")) for x in fixtures if isinstance(x, dict))
+          print(f"HTTP {status}; fixtures: {len(fixtures)}; with bookmaker odds: {priced}")
+          if not priced:
+              sys.exit("No priced fixtures in EPL/Bet365 response; review coverage before merging")
+          PY

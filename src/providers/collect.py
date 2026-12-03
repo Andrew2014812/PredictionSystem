@@ -314,27 +314,72 @@ def collect_oddspapi(resolve_names, registry: TeamRegistry, now, run_budget: int
             todo.append((row, canonical))
     priced = asked = 0
     quality: dict = {}
-    for row, canonical in sorted(todo, key=lambda rc: rc[0]["kickoff_utc"]):
-        if odp.quota_exhausted:
-            break
-        fid = row["provider_fixture_id"]
-        key = f"historical|{fid}" if config.ODDSPAPI_ODDS_SOURCE == "historical" else f"odds|{fid}"
-        if not force and odp.ledger.requested_within(key, config.ODDSPAPI_REFRESH_HOURS, now):
-            diag.skip(PROVIDER_ODP, "priced recently")
-            continue
-        asked += 1
-        body = (odp.historical_odds(fid, now) if config.ODDSPAPI_ODDS_SOURCE == "historical"
-                else odp.odds(fid, now, run_budget))
-        rows = parse_oddspapi(body or {}, omap, row["kickoff_utc"], quality)
-        if rows:
-            priced += 1
-            records += _oddspapi_records(canonical["match_id"], fid, rows, now, row["kickoff_utc"])
-            covered[canonical["match_id"]] = {r[0] for r in rows}
-            diag.league(PROVIDER_ODP, canonical["league"])
-        if asked % 25 == 0:                                            # intermediate save
-            _save_odds(records)
-            records = []
-            odp.ledger.save()
+    if config.ODDSPAPI_ODDS_SOURCE == "tournament":
+        # The free plan restricts /historical-odds to FINISHED fixtures. Current
+        # odds come from groups of up to 3 tournaments, one bookmaker per call.
+        # A daily request budget protects the 250/month free plan.
+        from collections import defaultdict
+        grouped: dict[str, list[tuple]] = defaultdict(list)
+        for row, canonical in todo:
+            grouped[canonical["league"]].append((row, canonical))
+        ranked_leagues = sorted(grouped, key=lambda code: min(
+            item[0]["kickoff_utc"] for item in grouped[code]))
+        bookmaker = next((b for b in config.ODDSPAPI_BOOKMAKERS
+                          if b not in config.ODDSPAPI_EXCLUDED_BOOKMAKERS), None)
+        for offset in range(0, len(ranked_leagues), 3):
+            if not bookmaker or odp.quota_exhausted or "odds-by-tournaments" in odp.forbidden_endpoints:
+                break
+            group = ranked_leagues[offset:offset + 3]
+            ids = [int(tours[code]) for code in group if code in tours]
+            if not ids:
+                continue
+            fixtures_with_odds = odp.odds_by_tournaments(ids, bookmaker, now, run_budget)
+            by_fixture = {str(item["fixtureId"]): item for item in fixtures_with_odds
+                          if item.get("fixtureId")}
+            for code in group:
+                for row, canonical in grouped[code]:
+                    fid = row["provider_fixture_id"]
+                    body = by_fixture.get(fid)
+                    if body is None:
+                        continue
+                    # Do not accept a fixture that started since the initial fixture listing.
+                    if row["kickoff_utc"] <= pd.Timestamp(now).tz_localize("Europe/London").tz_convert("UTC").to_pydatetime():
+                        continue
+                    rows = parse_oddspapi(body, omap, row["kickoff_utc"], quality)
+                    if rows:
+                        priced += 1
+                        records += _oddspapi_records(
+                            canonical["match_id"], fid, rows, now, row["kickoff_utc"])
+                        covered[canonical["match_id"]] = {r[0] for r in rows}
+                        diag.league(PROVIDER_ODP, canonical["league"])
+            asked += 1
+        _save_odds(records)
+        records = []
+    else:
+        for row, canonical in sorted(todo, key=lambda rc: rc[0]["kickoff_utc"]):
+            if odp.quota_exhausted:
+                break
+            if config.ODDSPAPI_ODDS_SOURCE == "historical" and "historical-odds" in odp.forbidden_endpoints:
+                break
+            if config.ODDSPAPI_ODDS_SOURCE == "odds" and "odds" in odp.forbidden_endpoints:
+                break
+            fid = row["provider_fixture_id"]
+            key = f"historical|{fid}" if config.ODDSPAPI_ODDS_SOURCE == "historical" else f"odds|{fid}"
+            if not force and odp.ledger.requested_within(key, config.ODDSPAPI_REFRESH_HOURS, now):
+                diag.skip(PROVIDER_ODP, "priced recently")
+                continue
+            asked += 1
+            body = (odp.historical_odds(fid, now) if config.ODDSPAPI_ODDS_SOURCE == "historical"
+                    else odp.odds(fid, now, run_budget))
+            rows = parse_oddspapi(body or {}, omap, row["kickoff_utc"], quality)
+            if rows:
+                priced += 1
+                records += _oddspapi_records(canonical["match_id"], fid, rows, now, row["kickoff_utc"])
+                covered[canonical["match_id"]] = {r[0] for r in rows}
+                diag.league(PROVIDER_ODP, canonical["league"])
+            if asked % 25 == 0:
+                _save_odds(records)
+                records = []
     odp.ledger.prune(now)
     odp.ledger.save()
     diag.add(PROVIDER_ODP, "matches_asked", asked)

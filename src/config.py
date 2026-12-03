@@ -117,12 +117,15 @@ def odds_api_leagues() -> set[str]:
 ODDSPAPI_URL = "https://api.oddspapi.io/v4"
 ODDSPAPI_SPORT_ID = 10                    # soccer
 ODDSPAPI_MONTHLY_RESERVE = 20             # billable requests never spent (manual checks, retries)
-ODDSPAPI_RUN_BUDGET = 25                  # billable requests one pipeline run may spend
+ODDSPAPI_RUN_BUDGET = 8                   # caps fixture discovery + grouped live odds requests per daily run
+ODDSPAPI_MONTHLY_REQUEST_CAP = 230         # free 250-request plan, keep at least 20 in reserve
 ODDSPAPI_WINDOW_DAYS = 4                  # price matches starting within the next 4 days
 ODDSPAPI_REFRESH_HOURS = 12               # never ask the same match again sooner (empty answers too)
-# "historical": prices from /historical-odds (free; also works before kick-off if the API allows it —
-# verified with the first key), "odds": /odds per match (1 billable request each).
-ODDSPAPI_ODDS_SOURCE = "historical"
+# On the free plan /historical-odds is restricted to FINISHED fixtures (403 for upcoming).
+# Upcoming odds: use /odds-by-tournaments (one billable request per 5 leagues and bookmaker).
+# "odds" remains available for single-fixture debugging; historical downloads of finished fixtures
+# are handled separately by scripts/oddspapi_history.py.
+ODDSPAPI_ODDS_SOURCE = "tournament"
 # Bookmaker priority (max 3 per historical request); exchanges are never used.
 ODDSPAPI_BOOKMAKERS = ("bet365", "pinnacle", "williamhill")
 ODDSPAPI_EXCLUDED_BOOKMAKERS = ("betfair-ex", "matchbook", "smarkets", "4casters", "polymarket", "kalshi")
