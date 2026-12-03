@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 from playwright.sync_api import expect
 
-from src.ui.theme import PALETTES as ACTIVE, PALETTES_V62
+from src.ui.theme import PALETTES as ACTIVE
 from tests.e2e.conftest import ROOT
 from tests.e2e.harness import App
 
@@ -95,10 +95,10 @@ def test_captions_are_not_drawn_half_transparent(app):
     assert float(caption.evaluate("e => getComputedStyle(e).opacity")) == 1.0
 
 
-def test_v62_light_theme_is_kept(app):
-    # v6.3 keeps the v6.2 light theme (its dark theme is checked in test_v63.py)
+def test_the_light_theme_is_the_active_designs(app):
+    # v6.3 kept the v6.2 light theme; v6.4 has its own (checked in test_v64.py)
     app.open("?theme=light")
-    assert app.background() == _rgb(PALETTES_V62["light"]["bg"]) == _rgb(ACTIVE["light"]["bg"])
+    assert app.background() == _rgb(ACTIVE["light"]["bg"])
 
 
 def test_league_table_clubs_read_as_names(app):

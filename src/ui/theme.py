@@ -3,7 +3,11 @@
 A design = colour palettes (dark, light), two font families and the heavy / title font weights. The
 stylesheet only uses ``var(--...)``, so a design is switched without touching the CSS:
 
-* ``"v6.3"`` (default): deep blue-graphite dark theme with a teal-green accent and gold Risk, the v6.2 light theme,
+* ``"v6.4g"`` (default): the v6.4 design with the logo's green as the signature colour and the original green mark;
+* ``"v6.4"``: editorial sports look — near-black graphite, scoreboard yellow as the one signature colour,
+  Rubik, sentence case, flat square-cornered blocks, matches as a fixtures list, text-only
+  navigation, the football mark recoloured to match (yellow ball); rollback: ``python scripts/use_design.py v6.3``;
+* ``"v6.3"``: deep blue-graphite dark theme with a teal-green accent and gold Risk, the v6.2 light theme,
   no rules under titles, flags next to league names; rollback: ``python scripts/use_design.py v6.2``;
 * ``"v6.2"``: neutral grey dark theme, opaque secondary text, rules under titles;
 * ``"v6.1"``: graphite-green dark theme, warmer light theme, IBM Plex Sans for headings and
@@ -208,6 +212,114 @@ table.lt td { padding-top: 5px; padding-bottom: 5px; vertical-align: middle; }
 .tm-head .tpos .l { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
 """
 
+# v6.4: an editorial sports look instead of the generic dashboard one — near-black graphite, one signature colour
+# (scoreboard yellow; dark ochre for text in the light theme), green / red only for won / lost, Rubik for text,
+# headings and numbers (chosen by the owner over Barlow, Oswald, Saira and Titillium), sentence case instead of
+# letter-spaced capitals, flat square-cornered blocks without
+# gradients, matches as rows of a fixtures list, text-only navigation. Every text colour keeps >= 4.5:1.
+PALETTES_V64 = {
+    "dark": {
+        "bg": "#121417", "surface": "#1a1d21", "surface-2": "#22262b", "border": "#30353b",
+        "border-soft": "#262a30", "text": "#e8e9eb", "text-strong": "#ffffff", "muted": "#a8adb4",
+        "faint": "#979ca4", "accent": "#f2c230", "accent-fill": "#f2c230", "accent-soft": "rgba(242,194,48,.12)",
+        "on-accent": "#121417", "risk": "#ff9a3c", "risk-soft": "rgba(255,154,60,.12)", "home": "#6aa3ff",
+        "draw": "#a8adb4", "away": "#ff8f5a", "pos": "#3fbf73", "neg": "#f0655a", "track": "#2a2f35",
+        "bar-pos": "rgba(63,191,115,.78)", "bar-neg": "rgba(240,101,90,.70)", "bar-hit": "#6aa3ff",
+        "search-bg": "rgba(168,173,180,.08)", "header-grad": "#1a1d21", "input": "#1a1d21",
+        "chip-text": "#121417", "pos-soft": "rgba(63,191,115,.14)", "neg-soft": "rgba(240,101,90,.14)",
+        "flag-ring": "rgba(255,255,255,.25)",
+    },
+    "light": {
+        "bg": "#f6f5f1", "surface": "#ffffff", "surface-2": "#eeede8", "border": "#d6d4cc",
+        "border-soft": "#e6e4dd", "text": "#16181b", "text-strong": "#000000", "muted": "#4b5058",
+        "faint": "#565b63", "accent": "#7a5a00", "accent-fill": "#f2c230", "accent-soft": "rgba(242,194,48,.22)",
+        "on-accent": "#121417", "risk": "#a64b00", "risk-soft": "rgba(166,75,0,.08)", "home": "#1f5fbf",
+        "draw": "#5f646b", "away": "#b5470f", "pos": "#16753f", "neg": "#b42318", "track": "#e2e0d9",
+        "bar-pos": "rgba(22,117,63,.78)", "bar-neg": "rgba(180,35,24,.66)", "bar-hit": "#1f5fbf",
+        "search-bg": "rgba(22,24,27,.05)", "header-grad": "#ffffff", "input": "#ffffff",
+        "chip-text": "#ffffff", "pos-soft": "rgba(22,117,63,.09)", "neg-soft": "rgba(180,35,24,.08)",
+        "flag-ring": "rgba(22,24,27,.22)",
+    },
+}
+
+V64_CSS = V63_CSS + """
+/* ---- v6.4: editorial sports look -------------------------------------------------------------------------- */
+.page-title { font-size: 1.95rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+.section-title { font-size: 1.15rem; font-weight: 600; letter-spacing: 0; margin-top: 1.7rem; }
+.section-title::before { content: none !important; display: none !important; }
+.section-title .hint { font-family: var(--font-body); font-weight: 400; font-size: .85rem; }
+/* sentence case: no small capitals with letter spacing */
+.kpi .label, .mc-block .cap, .rec .grid .l, .outcome .grid .l, .rec .tag, .outcome .tag, .why-h, .why .fx-h,
+.why .why-r > span, .country-label, table.mkt th, .tm-head .tpos .l, .mres, .chip-note, .origin, .status,
+.lg-head .sub { text-transform: none !important; letter-spacing: 0 !important; }
+.kpi .label { font-size: .82rem; font-weight: 500; }
+.mc-block .cap { font-size: .74rem; font-weight: 500; }
+.rec .grid .l, .outcome .grid .l { font-size: .76rem; font-weight: 500; }
+.rec .tag, .outcome .tag { font-size: .86rem; font-weight: 700; }
+.why-h, .why .fx-h, .why .why-r > span { font-size: .8rem; font-weight: 600; }
+table.mkt th { font-size: .78rem; font-weight: 600; }
+.country-label { font-size: .78rem; font-weight: 600; color: var(--muted); }
+/* flat, square-cornered blocks; no gradients */
+.card, .kpi, .tablewrap, .why, .empty, .rec, .outcome, .match-header, .mc, .lg-head, .tm-head,
+[data-testid="stExpander"] details { border-radius: 4px !important; }
+.stButton > button, button[kind], [data-baseweb="select"] > div, [data-baseweb="input"],
+[data-testid="stButtonGroup"] button { border-radius: 4px !important; }
+.rec.main, .rec.risk, .outcome.WON, .outcome.LOST, .match-header, .lg-head, .tm-head {
+  background: var(--surface) !important; }
+.rec.main { border: 1px solid var(--border); border-top: 3px solid var(--accent-fill); }
+.rec.risk { border: 1px solid var(--border); border-top: 3px solid var(--risk); }
+.rec.main .tag { color: var(--text-strong); } .rec.risk .tag { color: var(--risk); }
+.outcome.WON { border-top: 3px solid var(--pos); } .outcome.LOST { border-top: 3px solid var(--neg); }
+.match-header { border: 1px solid var(--border); border-left: 1px solid var(--border) !important;
+  border-top: 3px solid var(--accent-fill); }
+.lg-head, .tm-head { border-top: 3px solid var(--accent-fill); }
+.why { border: 1px solid var(--border) !important; border-top: 3px solid var(--accent-fill) !important; }
+.why.risk { border-top-color: var(--risk) !important; }
+/* key figures as a scoreboard row, not a row of boxes */
+.kpi { background: transparent !important; border: none !important; border-left: 2px solid var(--border) !important;
+  border-radius: 0 !important; padding: .15rem 0 .15rem 1rem !important; }
+.kpi .value { font-family: var(--font-head) !important; font-size: 1.6rem; font-weight: 600; line-height: 1.15; }
+/* matches: rows of a fixtures list under a league band */
+.league-head { background: var(--surface-2); margin: 1.3rem 0 0; padding: .5rem .8rem; font-size: .95rem;
+  font-family: var(--font-head); font-weight: 600; letter-spacing: 0; }
+.league-head .country { font-family: var(--font-body); font-size: .85rem; font-weight: 400; }
+a.match-card { border: none !important; border-bottom: 1px solid var(--border-soft) !important; border-radius: 0 !important;
+  margin: 0 !important; background: transparent; padding: .7rem .8rem; }
+a.match-card:hover { background: var(--surface) !important; border-color: var(--border-soft) !important; }
+.mc-time, .mc-teams .team b, .mh-score, .rec .grid .v, .outcome .grid .v, .p3 b, .tm-head .tpos .v, .rec .pick,
+.mh-team { font-family: var(--font-head) !important; }
+.mc-time { font-size: .98rem; }
+.mc-teams .team b { font-size: 1rem; }
+.rec .pick { font-size: 1.35rem; }
+.mc-time .st.ft { color: var(--muted); }
+/* the Main result: a small square tag */
+.mres { border-radius: 3px; padding: 1px 7px 1px 6px; font-size: .78rem; }
+.chip, .status { border-radius: 3px; }
+/* navigation: words only */
+[data-testid="stTopNavLink"] > span:first-child { display: none !important; }
+[data-testid="stTopNavLink"] p { font-size: .95rem !important; }
+/* selected controls: ink on the signature yellow (both themes) */
+button[kind="primary"], [data-testid="stBaseButton-primary"], [data-testid="stBaseButton-segmented_controlActive"],
+[data-testid="stBaseButton-pills"][aria-checked="true"] { background: var(--accent-fill) !important;
+  border-color: var(--accent-fill) !important; color: var(--on-accent) !important; }
+button[kind="primary"] p, [data-testid="stBaseButton-primary"] p, [data-testid="stBaseButton-segmented_controlActive"] p,
+[data-testid="stBaseButton-pills"][aria-checked="true"] p { color: var(--on-accent) !important; }
+[data-testid="stButtonGroup"] button[aria-checked="true"] { background: var(--accent-fill) !important;
+  border-color: var(--accent-fill) !important; }
+[data-testid="stButtonGroup"] button[aria-checked="true"] p,
+[data-testid="stButtonGroup"] button[aria-checked="true"] span { color: var(--on-accent) !important; }
+.st-key-fp_home:focus-within { outline-color: var(--accent-fill); }
+"""
+
+# v6.4g: the same editorial design with the logo's green as the signature colour instead of the yellow (the
+# original green football mark is kept). Green fills carry dark text (white on #16a34a would be only 3.3:1).
+PALETTES_V64G = {
+    "dark": {**PALETTES_V64["dark"], "accent": "#3ecf7a", "accent-fill": "#16a34a",
+             "accent-soft": "rgba(62,207,122,.12)"},
+    "light": {**PALETTES_V64["light"], "accent": "#166534", "accent-fill": "#16a34a",
+              "accent-soft": "rgba(22,163,74,.14)"},
+}
+
 DESIGNS = {
     "v6": {"palettes": PALETTES_V6, "body": "'Inter', sans-serif", "head": "'Inter', sans-serif",
            "fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
@@ -226,9 +338,22 @@ DESIGNS = {
              "head": "'IBM Plex Sans', sans-serif",
              "fonts": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700"
                       "&family=Source+Sans+3:wght@400;500;600;700&display=swap",
-             "w_heavy": 700, "w_title": 600, "size": "1.04rem", "widgets_dark": True, "extra_css": V63_CSS},
+             "w_heavy": 700, "w_title": 600, "size": "1.04rem", "widgets_dark": True, "extra_css": V63_CSS,
+             "team_header": True},
+    "v6.4": {"palettes": PALETTES_V64, "body": "'Rubik', 'Source Sans 3', sans-serif",
+             "head": "'Rubik', sans-serif",
+             "fonts": "https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap",
+             "w_heavy": 700, "w_title": 700, "size": "0.98rem", "widgets_dark": True, "extra_css": V64_CSS,
+             "logo": "footpredict-mark-v64", "favicon": "favicon-v64-48.png", "team_header": True},
+    "v6.4g": {"palettes": PALETTES_V64G, "body": "'Rubik', 'Source Sans 3', sans-serif",
+              "head": "'Rubik', sans-serif",
+              "fonts": "https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap",
+              "w_heavy": 700, "w_title": 700, "size": "0.98rem", "widgets_dark": True, "extra_css": V64_CSS,
+              "team_header": True},
 }
-DEFAULT_DESIGN = "v6.3"
+LOGO = "footpredict-mark"            # assets/<logo>-<theme>.svg unless a design names its own
+FAVICON = "favicon-48.png"
+DEFAULT_DESIGN = "v6.4g"
 
 
 def design_name() -> str:
@@ -248,7 +373,7 @@ def design() -> dict:
 
 
 # the active design's palettes (kept as a name: tests and older code read PALETTES)
-PALETTES = PALETTES_V63
+PALETTES = PALETTES_V64G
 
 def current_theme() -> str:
     return st.session_state.get("theme", "dark")

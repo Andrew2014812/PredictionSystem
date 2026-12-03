@@ -1,0 +1,76 @@
+{
+ "root": "/home/mlitvinenko/repositories/personal/prediction-system/PredictionSystem",
+ "size": "1920x1080",
+ "pages": {
+  "matches_dark": {
+   "texts": 56,
+   "below": [],
+   "min_ratio": 5.6
+  },
+  "match_dark": {
+   "texts": 21,
+   "below": [],
+   "min_ratio": 5.6
+  },
+  "history_dark": {
+   "texts": 12,
+   "below": [],
+   "min_ratio": 5.6
+  },
+  "leagues_dark": {
+   "texts": 173,
+   "below": [],
+   "min_ratio": 5.6
+  },
+  "teams_dark": {
+   "texts": 94,
+   "below": [],
+   "min_ratio": 5.6
+  },
+  "analytics_dark": {
+   "texts": 11,
+   "below": [],
+   "min_ratio": 5.6
+  },
+  "models_dark": {
+   "texts": 173,
+   "below": [],
+   "min_ratio": 5.6
+  },
+  "matches_light": {
+   "texts": 421,
+   "below": [],
+   "min_ratio": 4.66
+  },
+  "match_light": {
+   "texts": 45,
+   "below": [],
+   "min_ratio": 5.6
+  },
+  "history_light": {
+   "texts": 12,
+   "below": [],
+   "min_ratio": 5.6
+  },
+  "leagues_light": {
+   "texts": 221,
+   "below": [],
+   "min_ratio": 5.6
+  },
+  "teams_light": {
+   "texts": 149,
+   "below": [],
+   "min_ratio": 5.6
+  },
+  "analytics_light": {
+   "texts": 191,
+   "below": [],
+   "min_ratio": 5.27
+  },
+  "models_light": {
+   "texts": 250,
+   "below": [],
+   "min_ratio": 5.6
+  }
+ }
+}

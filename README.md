@@ -381,6 +381,23 @@ British English to it; dates stay DD.MM.YYYY).
   insert the page styles into the first HTML, so even Streamlit's own start-up screen never shows). The hosting
   is not changed without the owner's decision.
 
+### Design v6.4 (v6.4)
+
+- **Default: v6.4g**, the green variant described below (chosen by the owner on 02.12.2026).
+- **Design v6.4** moves away from the generic dashboard look: a near-black graphite background (#121417)
+  and a warm off-white light theme (#f6f5f1); one signature colour, scoreboard yellow (#f2c230, dark ochre for text in
+  the light theme), with green / red kept only for won / lost; Rubik for text, headings, scores and key numbers (chosen
+  on 02.12.2026 over Barlow, Oswald + Roboto, Saira and Titillium Web — `reports/v6_3/design/fonts/`); sentence case
+  instead of small letter-spaced capitals; flat blocks with square corners
+  and no gradients (Main / Risk / explanation cards marked by a coloured top edge); key figures as a scoreboard row;
+  matches as rows of a fixtures list under a league band; a text-only top menu; the selected controls in yellow
+  with dark text. Every text keeps ≥ 4.5:1 in both themes (`reports/v6_3/data/contrast_v64.json`).
+  The football mark and the tab icon are recoloured to match (a yellow ball with graphite patches,
+  `assets/footpredict-mark-v64-*.svg`, `assets/favicon-v64*`). **v6.4g** is the same design with the logo's green
+  (#16a34a, dark text on it) as the signature colour and the original green mark: `python scripts/use_design.py
+  v6.4g` (contrast `reports/v6_3/data/contrast_v64g.json`). Rollback: `python scripts/use_design.py v6.3` (or the
+  secret `FP_DESIGN=v6.3`).
+
 ### Design v6.3 (v6.3)
 
 - **Design v6.3** (default): a deeper blue-graphite dark theme (#0d1722, surfaces #14212f / #1a2a3b) with a

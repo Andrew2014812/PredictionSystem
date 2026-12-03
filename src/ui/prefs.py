@@ -70,7 +70,8 @@ ASSETS = Path(__file__).resolve().parents[2] / "assets"
 def logo_data_uri(theme: str) -> str:
     """The football mark (a ball with motion lines) as a data URI: st.html strips inline <svg>, an <img>
     with an SVG data URI stays crisp at any size."""
-    svg = (ASSETS / f"footpredict-mark-{theme}.svg").read_text(encoding="utf-8")
+    from .theme import LOGO, design
+    svg = (ASSETS / f"{design().get('logo', LOGO)}-{theme}.svg").read_text(encoding="utf-8")
     return "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
 
 
