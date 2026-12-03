@@ -295,9 +295,9 @@ a.match-card:hover { background: var(--surface) !important; border-color: var(--
 /* the Main result: a small square tag */
 .mres { border-radius: 3px; padding: 1px 7px 1px 6px; font-size: .78rem; }
 .chip, .status { border-radius: 3px; }
-/* navigation: words only */
+/* navigation: words only 
 [data-testid="stTopNavLink"] > span:first-child { display: none !important; }
-[data-testid="stTopNavLink"] p { font-size: .95rem !important; }
+[data-testid="stTopNavLink"] p { font-size: .95rem !important; }*/
 /* selected controls: ink on the signature yellow (both themes) */
 button[kind="primary"], [data-testid="stBaseButton-primary"], [data-testid="stBaseButton-segmented_controlActive"],
 [data-testid="stBaseButton-pills"][aria-checked="true"] { background: var(--accent-fill) !important;
