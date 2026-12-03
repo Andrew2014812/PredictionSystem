@@ -248,8 +248,10 @@ class OddsPapi:
         if not tournament_ids or len(tournament_ids) > 3:
             raise ValueError("Expected 1 to 3 tournament IDs")
         params = {"tournamentIds": ",".join(str(x) for x in tournament_ids),
-                  "bookmakers": bookmaker, "verbosity": 3}
+                  "bookmaker": bookmaker, "verbosity": 3}
         key = f"odds-by-tournaments|{bookmaker}|{params['tournamentIds']}|{now:%Y-%m-%d}"
+        if self.ledger.requested_within(key, 23, now):
+            return []
         body, _ = self._get("odds-by-tournaments", params, key, now, run_budget)
         if isinstance(body, list):
             return [x for x in body if isinstance(x, dict) and x.get("fixtureId")]
