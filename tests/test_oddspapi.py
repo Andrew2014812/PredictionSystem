@@ -221,3 +221,45 @@ def test_quotes_that_contradict_other_lines_are_dropped():
     assert inconsistent_quotes(hcp) == set()
     flipped = {**hcp, ("HANDICAP_-1.5", "H"): (-1.5, 1.35, None), ("HANDICAP_-1.5", "A"): (-1.5, 3.2, None)}
     assert inconsistent_quotes(flipped)
+
+
+def test_restricted_historical_access_stops_after_first_403(tmp_path, monkeypatch):
+    """Do not repeat a plan-restricted endpoint for every upcoming fixture."""
+    client, calls, _, _ = _client(
+        tmp_path, monkeypatch,
+        [_Resp(403, text='{"error":{"code":"RESTRICTED_ACCESS"}}')]
+    )
+    assert client.historical_odds("future1", NOW) is None
+    assert client.historical_odds("future2", NOW) is None
+    assert len(calls) == 1
+    assert "historical-odds" in client.forbidden_endpoints
+    assert "historical|future1" not in client.ledger.data["requests"]
+
+
+def test_grouped_upcoming_odds_use_current_endpoint_and_daily_cache(tmp_path, monkeypatch):
+    from src import config
+    client, calls, _, _ = _client(
+        tmp_path, monkeypatch,
+        [_Resp(200, [{"fixtureId": "fixture1", "bookmakerOdds": {"bet365": {}}}])]
+    )
+    data = client.odds_by_tournaments([17, 8], "bet365", NOW, 8)
+    assert len(data) == 1 and data[0]["fixtureId"] == "fixture1"
+    assert calls[0][0].endswith("/odds-by-tournaments")
+    assert calls[0][1]["tournamentIds"] == "17,8"
+    assert calls[0][1]["bookmaker"] == "bet365"
+    assert client.odds_by_tournaments([17, 8], "bet365", NOW, 8) == []
+    assert len(calls) == 1
+    with pytest.raises(ValueError):
+        client.odds_by_tournaments([1, 2, 3, 4], "bet365", NOW, 8)
+
+
+def test_grouped_odds_respect_monthly_safety_cap(tmp_path, monkeypatch):
+    from src import config
+    client, calls, _, _ = _client(tmp_path, monkeypatch, [])
+    monkeypatch.setattr(config, "ODDSPAPI_MONTHLY_REQUEST_CAP", 2)
+    client.ledger.data["requests"] = {
+        "x": {"at": "2026-10-10T10:00:00", "cost": 1, "status": "200"},
+        "y": {"at": "2026-10-11T10:00:00", "cost": 1, "status": "200"},
+    }
+    assert client.odds_by_tournaments([17], "bet365", NOW, 8) == []
+    assert not calls
