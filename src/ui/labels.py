@@ -77,3 +77,15 @@ def league_name(code: str) -> str:
 def league_label(code: str, with_country: bool = False) -> str:
     lg = get_league(code)
     return f"{country_label(lg.country)} · {league_name(code)}" if with_country else league_name(code)
+
+
+# The five major leagues always lead the Matches list. Other leagues follow in
+# alphabetical order by the title visible in the selected interface language.
+MATCHES_FEATURED_LEAGUES = ("E0", "SP1", "I1", "D1", "F1")
+
+
+def matches_league_sort_key(code: str) -> tuple[int, int, str, str, str]:
+    if code in MATCHES_FEATURED_LEAGUES:
+        return (0, MATCHES_FEATURED_LEAGUES.index(code), "", "", "")
+    lg = get_league(code)
+    return (1, 0, league_name(code).casefold(), country_label(lg.country).casefold(), code)
