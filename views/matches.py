@@ -13,7 +13,7 @@ from src.ui.components import (empty_state, esc, guard, main_result_mark, match_
                                prob_bar, team_badge)
 from src.ui.flags import flag
 from src.ui.i18n import t
-from src.ui.labels import country_label, league_name
+from src.ui.labels import country_label, league_name, matches_league_sort_key
 from src.ui.timefmt import today_local, with_local_time
 
 
@@ -158,7 +158,7 @@ def render() -> None:
         if shown.empty:
             empty_state(t("No matches available for this date."), t("Pick another date or league."))
         results = data.main_results()
-        for league, group in shown.groupby("league", sort=False):
+        for league, group in sorted(shown.groupby("league"), key=lambda item: matches_league_sort_key(item[0])):
             lg = get_league(league)
             st.html(f'<div class="league-head">{flag(lg.country, country_label(lg.country))}'
                     f'{esc(league_name(lg.code))}<span class="country">{esc(country_label(lg.country))}</span></div>'
