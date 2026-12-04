@@ -1,0 +1,29 @@
+name: Check Matches league order
+on:
+  push:
+    branches:
+      - fix/matches-priority-leagues-20261204
+  pull_request:
+    paths:
+      - views/matches.py
+      - src/ui/labels.py
+      - tests/test_matches_league_order.py
+      - .github/workflows/check-matches-league-order.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt pytest
+      - name: Test league order and Python syntax
+        run: |
+          python -m compileall -q views/matches.py src/ui/labels.py
+          python -m pytest -q tests/test_matches_league_order.py
