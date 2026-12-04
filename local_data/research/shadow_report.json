@@ -1,5 +1,5 @@
 {
- "evaluated_at_uk": "2026-12-04 02:04:51.157218",
+ "evaluated_at_uk": "2026-12-04 15:41:20.725574",
  "policy": "no conclusion before the preregistered N; one evaluation, then frozen",
  "shadows": {
   "maincal_ps_platt_monthly@v1": {
@@ -70,34 +70,34 @@
   "bookmaker_h2_pool@v1": {
    "markets": {
     "ou25": {
-     "n": 449,
+     "n": 450,
      "min_n": 1500,
      "unit": "матчей с ценами Bet365 открытия",
-     "information_fraction": 0.2993,
+     "information_fraction": 0.3,
      "status": "accumulating",
      "ready": false,
      "point": {
-      "ll_h2_minus_h0": -5.130099253334799e-05,
-      "ll_model_minus_h0": 0.010585541818175084
+      "ll_h2_minus_h0": -5.161838474758898e-05,
+      "ll_model_minus_h0": 0.010170572379815397
      }
     },
     "1x2": {
-     "n": 449,
+     "n": 450,
      "min_n": 1500,
      "unit": "матчей с ценами Bet365 открытия",
-     "information_fraction": 0.2993,
+     "information_fraction": 0.3,
      "status": "accumulating",
      "ready": false,
      "point": {
-      "ll_h2_minus_h0": 0.0003175978812677432,
-      "ll_model_minus_h0": 0.009022256109567544
+      "ll_h2_minus_h0": 0.00023840870762750494,
+      "ll_model_minus_h0": 0.008880113932399769
      }
     }
    },
-   "n": 449,
+   "n": 450,
    "min_n": 1500,
    "unit": "матчей с ценами Bet365 открытия",
-   "information_fraction": 0.2993,
+   "information_fraction": 0.3,
    "status": "accumulating",
    "ready": false,
    "family": "bookmaker",
