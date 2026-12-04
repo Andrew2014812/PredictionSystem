@@ -1,17 +1,17 @@
 {
- "evaluated_at_uk": "2026-12-02 23:02:57.753634",
+ "evaluated_at_uk": "2026-12-04 02:04:51.157218",
  "policy": "no conclusion before the preregistered N; one evaluation, then frozen",
  "shadows": {
   "maincal_ps_platt_monthly@v1": {
-   "n": 450,
+   "n": 451,
    "min_n": 600,
    "unit": "рассчитанных показанных Main",
-   "information_fraction": 0.75,
+   "information_fraction": 0.7517,
    "status": "accumulating",
    "ready": false,
    "point": {
-    "gap_shadow": -0.02614949946536627,
-    "gap_production": 0.03456269390733333
+    "gap_shadow": -0.02680927240309378,
+    "gap_production": 0.03387682297583148
    },
    "family": "main_calibration",
    "prereg": "experiments/v6_2/main_calibration/results/preregistration.json",
@@ -19,15 +19,15 @@
    "criterion": "C1: 95 % ДИ gap(p') содержит 0; C2: парный ДИ |gap(p')| - |gap(pc)| < 0; C3: Холм по H1, H2"
   },
   "maincal_ps_group@v1": {
-   "n": 450,
+   "n": 451,
    "min_n": 600,
    "unit": "рассчитанных показанных Main",
-   "information_fraction": 0.75,
+   "information_fraction": 0.7517,
    "status": "accumulating",
    "ready": false,
    "point": {
-    "gap_shadow": -0.0036667475275063803,
-    "gap_production": 0.03456269390733333
+    "gap_shadow": -0.004261164025719582,
+    "gap_production": 0.03387682297583148
    },
    "family": "main_calibration",
    "prereg": "experiments/v6_2/main_calibration/results/preregistration.json",
@@ -35,16 +35,16 @@
    "criterion": "C1: 95 % ДИ gap(p') содержит 0; C2: парный ДИ |gap(p')| - |gap(pc)| < 0; C3: Холм по H1, H2"
   },
   "risk_stacked@v1": {
-   "n": 421,
+   "n": 422,
    "min_n": 2000,
    "unit": "матчей с ценой у обоих Risk",
-   "information_fraction": 0.2105,
+   "information_fraction": 0.211,
    "status": "accumulating",
    "ready": false,
    "point": {
-    "roi_shadow": -0.13259168837064636,
-    "roi_production": -0.1731353919239905,
-    "changed_picks": 0.2375296912114014
+    "roi_shadow": -0.1259268305941326,
+    "roi_production": -0.16656398104265405,
+    "changed_picks": 0.23696682464454977
    },
    "family": "risk",
    "prereg": "experiments/v6_2/risk/results/preregistration.json",
@@ -52,15 +52,15 @@
    "criterion": "парный 95 % ДИ разности ROI > 0 (бутстреп по матчам, 2000, seed 20261109)"
   },
   "risk_market_probability@v1": {
-   "n": 418,
+   "n": 419,
    "min_n": 1000,
    "unit": "рассчитанных Risk с полной книгой",
-   "information_fraction": 0.418,
+   "information_fraction": 0.419,
    "status": "accumulating",
    "ready": false,
    "point": {
-    "gap_market": 0.028874861189799067,
-    "gap_model": 0.06070439654593302
+    "gap_market": 0.027047221590016858,
+    "gap_model": 0.05882312006968974
    },
    "family": "risk",
    "prereg": "experiments/v6_2/risk/results/preregistration.json",
@@ -70,34 +70,34 @@
   "bookmaker_h2_pool@v1": {
    "markets": {
     "ou25": {
-     "n": 408,
+     "n": 449,
      "min_n": 1500,
      "unit": "матчей с ценами Bet365 открытия",
-     "information_fraction": 0.272,
+     "information_fraction": 0.2993,
      "status": "accumulating",
      "ready": false,
      "point": {
-      "ll_h2_minus_h0": 0.0001611347135279654,
-      "ll_model_minus_h0": 0.01127262740018737
+      "ll_h2_minus_h0": -5.130099253334799e-05,
+      "ll_model_minus_h0": 0.010585541818175084
      }
     },
     "1x2": {
-     "n": 408,
+     "n": 449,
      "min_n": 1500,
      "unit": "матчей с ценами Bet365 открытия",
-     "information_fraction": 0.272,
+     "information_fraction": 0.2993,
      "status": "accumulating",
      "ready": false,
      "point": {
-      "ll_h2_minus_h0": 0.0010571056599111275,
-      "ll_model_minus_h0": 0.007385233147655
+      "ll_h2_minus_h0": 0.0003175978812677432,
+      "ll_model_minus_h0": 0.009022256109567544
      }
     }
    },
-   "n": 408,
+   "n": 449,
    "min_n": 1500,
    "unit": "матчей с ценами Bet365 открытия",
-   "information_fraction": 0.272,
+   "information_fraction": 0.2993,
    "status": "accumulating",
    "ready": false,
    "family": "bookmaker",
@@ -106,15 +106,15 @@
    "criterion": "верхняя граница 95 % парного ДИ < 0 для тотала 2.5; 1X2 — вторичный, Холм по двум рынкам"
   },
   "xg_x5@v1": {
-   "n": 422,
+   "n": 423,
    "min_n": 3000,
    "unit": "сыгранных матчей лиг с xG",
-   "information_fraction": 0.1407,
+   "information_fraction": 0.141,
    "status": "accumulating",
    "ready": false,
    "point": {
-    "goals_dev_diff": -0.00851865299186177,
-    "logloss_1x2_diff": -0.0022645023589291167,
+    "goals_dev_diff": -0.008544125685006253,
+    "logloss_1x2_diff": -0.00228643198200683,
     "fallback_share": 0.0
    },
    "family": "xg",
@@ -123,10 +123,10 @@
    "criterion": "разность < 0 при одностороннем бутстреп-p < 0.05; ΔLL 1X2 < +0.002; ΔROI Main > -0.02; переоценка Main не больше, чем у B0"
   },
   "v63_main_reliability_total@v1": {
-   "n": 410,
+   "n": 411,
    "min_n": 2596,
    "unit": "рассчитанных матчей",
-   "information_fraction": 0.1579,
+   "information_fraction": 0.1583,
    "status": "accumulating",
    "ready": false,
    "point": {
@@ -134,7 +134,7 @@
     "roi_production": -0.0406306620209059,
     "bets_shadow": 290,
     "bets_production": 287,
-    "changed_picks": 0.2097560975609756
+    "changed_picks": 0.20924574209245742
    },
    "family": "v63_main_rule",
    "prereg": "experiments/v6_3/main_selection/results/preregistration.json",
@@ -142,10 +142,10 @@
    "criterion": "95 % ДИ разности ROI > 0 (бутстреп по матчам, 2000, seed 20261109); Холм по семье v63_main_rule"
   },
   "v63_main_reliability_handicap@v1": {
-   "n": 410,
+   "n": 411,
    "min_n": 3993,
    "unit": "рассчитанных матчей",
-   "information_fraction": 0.1027,
+   "information_fraction": 0.1029,
    "status": "accumulating",
    "ready": false,
    "point": {
@@ -153,7 +153,7 @@
     "roi_production": -0.0406306620209059,
     "bets_shadow": 272,
     "bets_production": 287,
-    "changed_picks": 0.5878048780487805
+    "changed_picks": 0.5888077858880778
    },
    "family": "v63_main_rule",
    "prereg": "experiments/v6_3/market_profitability/results/preregistration.json",
@@ -161,18 +161,18 @@
    "criterion": "95 % ДИ разности ROI > 0 (бутстреп по матчам, 2000, seed 20261109); Холм по семье v63_main_rule"
   },
   "v63_main_ev_weight@v1": {
-   "n": 410,
+   "n": 411,
    "min_n": 8227,
    "unit": "рассчитанных матчей",
-   "information_fraction": 0.0498,
+   "information_fraction": 0.05,
    "status": "accumulating",
    "ready": false,
    "point": {
-    "roi_shadow": -0.04178014080575172,
+    "roi_shadow": -0.03774558234130536,
     "roi_production": -0.0406306620209059,
-    "bets_shadow": 282,
+    "bets_shadow": 283,
     "bets_production": 287,
-    "changed_picks": 0.14878048780487804
+    "changed_picks": 0.15085158150851583
    },
    "family": "v63_main_rule",
    "prereg": "experiments/v6_3/main_selection/results/preregistration.json",
@@ -180,18 +180,18 @@
    "criterion": "95 % ДИ разности ROI > 0 (бутстреп по матчам, 2000, seed 20261109); Холм по семье v63_main_rule"
   },
   "v63_main_floor_140@v1": {
-   "n": 410,
+   "n": 411,
    "min_n": 2342,
    "unit": "рассчитанных матчей",
-   "information_fraction": 0.1751,
+   "information_fraction": 0.1755,
    "status": "accumulating",
    "ready": false,
    "point": {
-    "roi_shadow": -0.08156742940422233,
+    "roi_shadow": -0.07856852754118479,
     "roi_production": -0.040630662020905914,
-    "bets_shadow": 393,
+    "bets_shadow": 394,
     "bets_production": 287,
-    "changed_picks": 0.5292682926829269
+    "changed_picks": 0.5304136253041363
    },
    "family": "v63_main_rule",
    "prereg": "experiments/v6_3/main_selection/results/preregistration.json",
