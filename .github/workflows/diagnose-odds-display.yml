@@ -1,0 +1,72 @@
+name: Diagnose odds visibility (read-only)
+on:
+  push:
+    branches: [diagnostics/odds-display-20261204]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -q pandas pyarrow
+      - name: Compare raw odds, model snapshots and displayed market odds
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          f=pd.read_parquet("local_data/processed/features.parquet")
+          o=pd.read_parquet("local_data/odds/odds.parquet")
+          m=pd.read_parquet("local_data/predictions/markets.parquet")
+          s=pd.read_parquet("local_data/predictions/snapshots.parquet")
+          p=pd.read_parquet("local_data/predictions/picks.parquet")
+          f["date"]=pd.to_datetime(f["date"]).dt.normalize()
+          start=pd.Timestamp("2026-12-04")
+          print("BASE", "feature",len(f),"odds",len(o),"markets",len(m),"snapshots",len(s),"picks",len(p))
+          print("ODDS PROVIDERS",o["provider"].value_counts().to_dict())
+          print("ODDS MARKET TOP",o.loc[o["provider"]=="oddspapi","market"].value_counts().head(12).to_dict())
+          print("MARKETS COLUMNS",list(m.columns))
+          print("FEATURE COLUMNS",list(f.columns[:18]))
+          for i in range(7):
+              date=start+pd.Timedelta(days=i)
+              day=f.loc[(f["date"]==date)&~f["played"].astype(bool)].copy()
+              ids=set(day["match_id"])
+              od=o[o["match_id"].isin(ids)]
+              o1=od[od["market"]=="1X2"]
+              mm=m[m["match_id"].isin(ids)]
+              mm1=mm[mm["market"]=="1X2"]
+              ps=s[s["match_id"].isin(ids)]
+              print("DATE",str(date.date()),"UPCOMING",len(day),
+                    "raw_match_ids",od["match_id"].nunique(),"raw_1x2",o1["match_id"].nunique(),
+                    "market_ids",mm["match_id"].nunique(),
+                    "priced_market_ids",mm.loc[mm["odds"].notna(),"match_id"].nunique(),
+                    "priced_1x2",mm1.loc[mm1["odds"].notna(),"match_id"].nunique(),
+                    "snapshot_ids",ps["match_id"].nunique())
+              for _,r in day.head(7).iterrows():
+                  mid=r["match_id"]
+                  oo=od[od["match_id"]==mid]
+                  mmr=mm[mm["match_id"]==mid]
+                  pr=mmr.loc[mmr["odds"].notna()]
+                  one=oo.loc[oo["market"]=="1X2",["selection","odds","collected_at"]].tail(3).to_dict("records")
+                  print("MATCH",str(date.date()),r["league"],r["home_team"],"-",r["away_team"],
+                        "raw_quotes",len(oo),"market_rows",len(mmr),"priced",len(pr),
+                        "raw_1x2",[(z["selection"],z["odds"]) for z in one])
+          active=f[(f["date"]>=start)&(f["date"]<=start+pd.Timedelta(days=7)) & ~f["played"].astype(bool)]
+          ids=set(active["match_id"])
+          od=o[o["match_id"].isin(ids)]
+          ko=active.set_index("match_id")["kickoff"]
+          ko_map=pd.to_datetime(od["match_id"].map(ko),errors="coerce")
+          qt=pd.to_datetime(od["collected_at"],errors="coerce")
+          print("FUTURE_RAW_QUALIFY",len(od),"prematch",int((ko_map.isna()|(qt<ko_map)).sum()),
+                "post_kickoff",int(((~ko_map.isna())&(qt>=ko_map)).sum()))
+          raw=set(od["match_id"])
+          snap=set(s["match_id"])
+          mmr=set(m.loc[m["odds"].notna(),"match_id"])
+          no_p=[r for _,r in active.iterrows() if r["match_id"] in raw and r["match_id"] not in mmr]
+          print("RAW_BUT_NOT_DISPLAYED",len(no_p))
+          for r in no_p[:12]:
+              print("MISSING",r["league"],r["home_team"],"-",r["away_team"],str(r["date"].date()),"in_snap",r["match_id"] in snap)
+          PY
