@@ -20,20 +20,6 @@ SUMMARY_ROWS = 12
 
 
 
-def _decision_time_note(df: pd.DataFrame, s: dict) -> None:
-    """ROI counting only prices that existed when the prediction was made (recorded predictions); the rest
-    are closing prices added afterwards or retrospective predictions — shown, but not a price one could
-    have taken at prediction time."""
-    from src.prediction.price_timing import decision_time_prices
-    if "odds_timing" not in df or not s["bets"]:
-        return
-    d = summarize(decision_time_prices(df))
-    if not d["bets"] or d["bets"] == s["bets"]:
-        return
-    st.caption(t("Counting only prices that were on offer when the prediction was made: ROI {roi} on {n} bets. "
-                 "The other {m} bets use closing prices published afterwards or belong to predictions made "
-                 "after the match.", roi=signed(d["roi"], 1, "%"), n=f"{d['bets']:,}", m=f"{s['bets'] - d['bets']:,}"))
-
 def filter_picks(picks: pd.DataFrame, start, end, leagues, groups, role, statuses=("WON", "LOST"),
                  sources=None, odds_only: bool = False) -> pd.DataFrame:
     df = picks.loc[(picks["date"] >= pd.Timestamp(start)) & (picks["date"] <= pd.Timestamp(end))]
@@ -60,7 +46,7 @@ def default_statuses() -> list[str]:
 
 @guard
 def render() -> None:
-    page_header(t("Prediction History"), t("How FootPredict's predictions ended."))
+    page_header(t("Prediction History"))
     picks = select_dataset(data.picks(), "history")
     if picks.empty:
         empty_state(t("No completed predictions yet."))
@@ -90,13 +76,10 @@ def render() -> None:
         (t("Hit rate"), pct(s["hit_rate"], 1), ""),
         (t("Profit · units"), signed(s["profit"]) if s["bets"] else "—",
          t("{n} bets", n=s["bets"]), tone(s["profit"]), t(PROFIT_HELP)),
-        (t("ROI"), signed(s["roi"], 1, "%"), t("profit / amount staked"), tone(s["roi"])),
+        (t("ROI"), signed(s["roi"], 1, "%"), t("profit / amount staked"), tone(s["roi"]),
+         t("ROI combines recorded and retrospective predictions; some bookmaker prices were added after the match.")),
         (t("Average odds"), num(s["avg_odds"]), ""),
     ])
-    _decision_time_note(df, s)
-    note = t("Profit and ROI use a fixed stake of 1 unit and real bookmaker odds only; a prediction without "
-             "a real price counts in the hit rate but not in profit or ROI.")
-    st.html(f'<div class="note">{note}</div>')
 
     if df.empty:
         empty_state(t("No completed predictions for this period."))

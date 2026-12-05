@@ -1,0 +1,29 @@
+name: Check Prediction History labels
+on:
+  push:
+    branches: [fix/history-cleanup-20261205]
+  pull_request:
+    paths:
+      - views/history.py
+      - src/ui/i18n_uk.py
+      - .github/workflows/check-history-labels.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt pytest
+      - name: Check syntax and translations
+        run: |
+          python -m compileall -q views/history.py src/ui/i18n_uk.py
+          python -m pytest -q tests/test_i18n.py
