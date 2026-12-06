@@ -1,11 +1,24 @@
 date,league,home_team,away_team,match_id,waiting_predictions,waiting_markets,reason,api_football_status,api_football_result,football_data_result,moved_to,void_after
-2026-11-14,E2,Doncaster,Leyton Orient,E2-20261114-doncaster-leyton-orient,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_+0.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-05
-2026-11-14,E2,Peterboro,Oxford,E2-20261114-peterboro-oxford,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,2026-12-05,2026-12-05
-2026-11-14,E2,Stevenage,Mansfield,E2-20261114-stevenage-mansfield,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_+0.5, TOTAL_1.5, TOTAL_2.5",postponed (API-Football PST),PST,False,False,,2026-12-05
-2026-11-14,E2,Wycombe,Huddersfield,E2-20261114-wycombe-huddersfield,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_+1.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-05
-2026-11-14,E3,Rotherham,Crawley Town,E3-20261114-rotherham-crawley-town,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_+0.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-05
-2026-11-14,E3,Walsall,Barnet,E3-20261114-walsall-barnet,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_-0.5, TOTAL_2.5",postponed (API-Football PST),PST,False,False,,2026-12-05
 2026-11-21,SC1,Dunfermline,Morton,SC1-20261121-dunfermline-morton,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_-0.5, HANDICAP_-2.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-12
 2026-11-21,SC3,Spartans,Dumbarton,SC3-20261121-spartans-dumbarton,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_-1.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-12
-2026-12-01,E3,Tranmere,Salford,E3-20261201-tranmere-salford,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",same pairing on 2026-12-05 (moved match),,False,False,2026-12-05,2026-12-22
+2026-12-01,E3,Tranmere,Salford,E3-20261201-tranmere-salford,1,CORNERS_9.5,same pairing on 2026-12-05 (moved match),,False,False,2026-12-05,2026-12-22
 2026-12-01,SC1,Morton,Ayr,SC1-20261201-morton-ayr,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5",same pairing on 2026-10-24 (moved match),,False,False,2026-10-24,2026-12-22
+2026-12-04,D1,Bayern Munich,Paderborn,D1-20261204-bayern-munich-paderborn,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,D2,Bielefeld,Dresden,D2-20261204-bielefeld-dresden,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,D2,Cottbus,Osnabruck,D2-20261204-cottbus-osnabruck,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,E1,Sheffield United,West Ham,E1-20261204-sheffield-united-west-ham,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,F1,Toulouse,Paris SG,F1-20261204-toulouse-paris-sg,2,"CORNERS_10.5, CORNERS_9.5","result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,F2,Annecy,Laval,F2-20261204-annecy-laval,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,F2,Boulogne,Pau FC,F2-20261204-boulogne-pau-fc,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,F2,Clermont,Metz,F2-20261204-clermont-metz,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,F2,Dijon,Sochaux,F2-20261204-dijon-sochaux,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,F2,Grenoble,Guingamp,F2-20261204-grenoble-guingamp,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,F2,Montpellier,Nantes,F2-20261204-montpellier-nantes,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,I1,Bologna,Roma,I1-20261204-bologna-roma,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,I2,Pisa,Sampdoria,I2-20261204-pisa-sampdoria,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,N1,Telstar,Groningen,N1-20261204-telstar-groningen,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,P1,Sp Lisbon,Maritimo,P1-20261204-sp-lisbon-maritimo,2,"CORNERS_10.5, CORNERS_9.5","result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,SC1,Livingston,Raith Rvs,SC1-20261204-livingston-raith-rvs,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,SC3,Dumbarton,Stranraer,SC3-20261204-dumbarton-stranraer,2,"CORNERS_8.5, CORNERS_9.5","result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,SP1,Alaves,Espanol,SP1-20261204-alaves-espanol,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
+2026-12-04,T1,Galatasaray,Rizespor,T1-20261204-galatasaray-rizespor,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-25
