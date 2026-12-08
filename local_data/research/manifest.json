@@ -936,7 +936,134 @@
    "results_appended": 44,
    "errors": {},
    "seconds": 2.64
+  },
+  {
+   "run_id": "20261208T115603.883306Z",
+   "now_uk": "2026-12-08 11:56:03.883235",
+   "code_sha": "15ab623552276083e065ae98c6d765770ea8e253",
+   "upcoming_matches": 44,
+   "rows_appended": 524,
+   "rows_total": 19855,
+   "chain_head": "71d87b51267e79c8e989b2c475195d3fa9f8a4071d7c3ac621044ecff3f63401",
+   "files": {
+    "shadow_results/20261208T115603.883306Z.parquet": "8007dbdb980a8723af342fe3a5016721808da7c1de8ce5bd07ba13c872609bc1",
+    "shadow_predictions/20261208T115603.883306Z.parquet": "fe3d99f90927b6bb87f9fee9426f9681cafd08c508edb2d02a0c01805580ce32"
+   },
+   "results_appended": 155,
+   "errors": {},
+   "seconds": 2.64
   }
  ],
- "decisions": {}
+ "decisions": {
+  "maincal_ps_platt_monthly@v1": {
+   "n": 600,
+   "min_n": 600,
+   "unit": "рассчитанных показанных Main",
+   "information_fraction": 1.0,
+   "status": "ready",
+   "ready": true,
+   "point": {
+    "gap_shadow": -0.03897501975058779,
+    "gap_production": 0.019046590754666665
+   },
+   "test": {
+    "gap_shadow": {
+     "gap": -0.03897501975058779,
+     "ci95": [
+      -0.07521883587030809,
+      -0.0016793287583780228
+     ],
+     "mean_p": 0.6343583135827454,
+     "hit_rate": 0.6733333333333333
+    },
+    "gap_production": {
+     "gap": 0.019046590754666665,
+     "ci95": [
+      -0.0170464926890875,
+      0.05656364956929161
+     ],
+     "mean_p": 0.692379924088,
+     "hit_rate": 0.6733333333333333
+    },
+    "abs_gap_diff": {
+     "diff": 0.01992842899592113,
+     "ci95": [
+      -0.05508099759857789,
+      0.05828766342896989
+     ],
+     "p": 0.573
+    },
+    "C1": false,
+    "C2": false
+   },
+   "p_for_holm": 0.573,
+   "family": "main_calibration",
+   "prereg": "experiments/v6_2/main_calibration/results/preregistration.json",
+   "freeze_sha": "24039db5ed13051dc8a9a7bfa0a04ac61667ed17",
+   "criterion": "C1: 95 % ДИ gap(p') содержит 0; C2: парный ДИ |gap(p')| - |gap(pc)| < 0; C3: Холм по H1, H2",
+   "decided_at_uk": "2026-12-08 11:56:03.883235"
+  },
+  "maincal_ps_group@v1": {
+   "n": 600,
+   "min_n": 600,
+   "unit": "рассчитанных показанных Main",
+   "information_fraction": 1.0,
+   "status": "ready",
+   "ready": true,
+   "point": {
+    "gap_shadow": -0.017884329719816766,
+    "gap_production": 0.019046590754666665
+   },
+   "test": {
+    "gap_shadow": {
+     "gap": -0.017884329719816766,
+     "ci95": [
+      -0.05439412851089895,
+      0.020698409141757832
+     ],
+     "mean_p": 0.6554490036135165,
+     "hit_rate": 0.6733333333333333
+    },
+    "gap_production": {
+     "gap": 0.019046590754666665,
+     "ci95": [
+      -0.0170464926890875,
+      0.05656364956929161
+     ],
+     "mean_p": 0.692379924088,
+     "hit_rate": 0.6733333333333333
+    },
+    "abs_gap_diff": {
+     "diff": -0.0011622610348498985,
+     "ci95": [
+      -0.039061707335247664,
+      0.039868448912969486
+     ],
+     "p": 0.962
+    },
+    "C1": true,
+    "C2": false
+   },
+   "p_for_holm": 0.962,
+   "family": "main_calibration",
+   "prereg": "experiments/v6_2/main_calibration/results/preregistration.json",
+   "freeze_sha": "24039db5ed13051dc8a9a7bfa0a04ac61667ed17",
+   "criterion": "C1: 95 % ДИ gap(p') содержит 0; C2: парный ДИ |gap(p')| - |gap(pc)| < 0; C3: Холм по H1, H2",
+   "decided_at_uk": "2026-12-08 11:56:03.883235"
+  }
+ },
+ "family_decisions": {
+  "main_calibration": {
+   "holm": {
+    "maincal_ps_platt_monthly@v1": 1.0,
+    "maincal_ps_group@v1": 1.0
+   },
+   "passed": {
+    "maincal_ps_platt_monthly@v1": false,
+    "maincal_ps_group@v1": false
+   },
+   "decision": "C",
+   "decided_at_uk": "2026-12-08 11:56:03.883235"
+  }
+ }
 }
