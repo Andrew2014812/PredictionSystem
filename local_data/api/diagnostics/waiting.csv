@@ -1,7 +1,8 @@
 date,league,home_team,away_team,match_id,waiting_predictions,waiting_markets,reason,api_football_status,api_football_result,football_data_result,moved_to,void_after
-2026-11-21,SC1,Dunfermline,Morton,SC1-20261121-dunfermline-morton,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_-0.5, HANDICAP_-2.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-12
-2026-11-21,SC3,Spartans,Dumbarton,SC3-20261121-spartans-dumbarton,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_-1.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-12
+2026-11-21,SC1,Dunfermline,Morton,SC1-20261121-dunfermline-morton,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_-0.5, HANDICAP_-2.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,2026-12-15,2026-12-12
+2026-11-21,SC3,Spartans,Dumbarton,SC3-20261121-spartans-dumbarton,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_-1.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,2026-12-15,2026-12-12
 2026-12-01,SC1,Morton,Ayr,SC1-20261201-morton-ayr,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5",same pairing on 2026-10-24 (moved match),,False,False,2026-10-24,2026-12-22
 2026-12-05,G1,Olympiakos,AEK,G1-20261205-olympiakos-aek,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-26
 2026-12-06,N1,Den Haag,Excelsior,N1-20261206-den-haag-excelsior,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_+0.5, TOTAL_2.5",postponed (API-Football PST),PST,False,False,,2026-12-27
 2026-12-09,SP1,Vallecano,Ath Bilbao,SP1-20261209-vallecano-ath-bilbao,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,2026-10-10,2026-12-30
+2026-12-10,E2,Leicester,Sheffield Weds,E2-20261210-leicester-sheffield-weds,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-31
