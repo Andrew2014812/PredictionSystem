@@ -1,8 +1,23 @@
 date,league,home_team,away_team,match_id,waiting_predictions,waiting_markets,reason,api_football_status,api_football_result,football_data_result,moved_to,void_after
-2026-11-21,SC1,Dunfermline,Morton,SC1-20261121-dunfermline-morton,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_-0.5, HANDICAP_-2.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,2026-12-15,2026-12-12
-2026-11-21,SC3,Spartans,Dumbarton,SC3-20261121-spartans-dumbarton,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_-1.5, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,2026-12-15,2026-12-12
 2026-12-01,SC1,Morton,Ayr,SC1-20261201-morton-ayr,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5",same pairing on 2026-10-24 (moved match),,False,False,2026-10-24,2026-12-22
 2026-12-05,G1,Olympiakos,AEK,G1-20261205-olympiakos-aek,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-26
 2026-12-06,N1,Den Haag,Excelsior,N1-20261206-den-haag-excelsior,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_+0.5, TOTAL_2.5",postponed (API-Football PST),PST,False,False,,2026-12-27
 2026-12-09,SP1,Vallecano,Ath Bilbao,SP1-20261209-vallecano-ath-bilbao,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,2026-10-10,2026-12-30
 2026-12-10,E2,Leicester,Sheffield Weds,E2-20261210-leicester-sheffield-weds,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2026-12-31
+2026-12-11,B1,Genk,Oud-Heverlee Leuven,B1-20261211-genk-oud-heverlee-leuven,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,D1,Hamburg,Schalke 04,D1-20261211-hamburg-schalke-04,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,D2,Bielefeld,Kaiserslautern,D2-20261211-bielefeld-kaiserslautern,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,D2,Magdeburg,Nurnberg,D2-20261211-magdeburg-nurnberg,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,E1,Bolton,Wrexham,E1-20261211-bolton-wrexham,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,F1,Auxerre,Toulouse,F1-20261211-auxerre-toulouse,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,F2,Boulogne,Rodez,F2-20261211-boulogne-rodez,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,F2,Guingamp,Dijon,F2-20261211-guingamp-dijon,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,F2,Laval,Dunkerque,F2-20261211-laval-dunkerque,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,F2,Nancy,Clermont,F2-20261211-nancy-clermont,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,F2,Nantes,Annecy,F2-20261211-nantes-annecy,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,I1,Udinese,Frosinone,I1-20261211-udinese-frosinone,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,P1,Academico Viseu,Arouca,P1-20261211-academico-viseu-arouca,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,SC1,Arbroath,Partick,SC1-20261211-arbroath-partick,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,SP1,Elche,Sevilla,SP1-20261211-elche-sevilla,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,SP2,Almeria,Albacete,SP2-20261211-almeria-albacete,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
+2026-12-11,T1,Corum,Amedspor,T1-20261211-corum-amedspor,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-01
