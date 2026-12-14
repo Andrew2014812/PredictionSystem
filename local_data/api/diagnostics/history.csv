@@ -169,3 +169,7 @@ run_at,source,line,n_requests,n_files_unchanged,n_season_played,n_new_results,n_
 2026-12-14T15:07:44,football_data,"Football-Data: 22 requests (22 answered OK) · 21 files unchanged · 2,842 played matches in the season files · 19 s",22.0,21.0,2842.0,0.0,,,,,,,,,,,,
 2026-12-14T15:07:44,api_football,"API-Football: 3 requests (3 answered OK) · 1,113 fixtures returned · 70 in our leagues · 70 matched · 54 finished · 47 new results · 14 leagues updated · skipped: 1043 not one of our leagues · 97 left",3.0,,,47.0,,1113.0,70.0,70.0,54.0,,,,,,,
 2026-12-14T15:07:44,the_odds_api,The Odds API: off (stored prices still used) · 79 left,,,,,,,,,,,,,,,,
+2026-12-14T15:47:35,football_data,"Football-Data: 22 requests (22 answered OK) · 21 files unchanged · 2,842 played matches in the season files · 20 s",22.0,21.0,2842.0,0.0,,,,,,,,,,,,
+2026-12-14T15:47:35,api_football,"API-Football: 3 requests (3 answered OK) · 1,113 fixtures returned · 70 in our leagues · 70 matched · 54 finished · skipped: 1043 not one of our leagues · 94 left",3.0,,,,,1113.0,70.0,70.0,54.0,,,,,,,
+2026-12-14T15:47:35,oddspapi,OddsPapi: 7 requests (7 answered OK) · 6 billable · 644 fixtures returned · 18 in our leagues · 18 matched · 5 matches asked · 18 with real prices · 402 new quotes · 571 updated quotes · 13 leagues updated · skipped: 626 not one of our leagues · ? left · 7 s,7.0,,,,,644.0,18.0,18.0,,,1.0,6.0,402.0,571.0,5.0,18.0
+2026-12-14T15:47:35,the_odds_api,The Odds API: off (stored prices still used) · 79 left,,,,,,,,,,,,,,,,
