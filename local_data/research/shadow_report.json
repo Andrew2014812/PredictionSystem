@@ -1,5 +1,5 @@
 {
- "evaluated_at_uk": "2026-12-15 12:43:35.384846",
+ "evaluated_at_uk": "2026-12-15 18:09:57.342501",
  "policy": "no conclusion before the preregistered N; one evaluation, then frozen",
  "shadows": {
   "maincal_ps_platt_monthly@v1": {
@@ -143,7 +143,7 @@
      "status": "accumulating",
      "ready": false,
      "point": {
-      "ll_h2_minus_h0": -4.744228892143154e-05,
+      "ll_h2_minus_h0": -4.744228892143308e-05,
       "ll_model_minus_h0": 0.0062938868208743375
      }
     },
@@ -155,8 +155,8 @@
      "status": "accumulating",
      "ready": false,
      "point": {
-      "ll_h2_minus_h0": -0.0005663300371524924,
-      "ll_model_minus_h0": 0.009998506948094484
+      "ll_h2_minus_h0": -0.0005663300371524958,
+      "ll_model_minus_h0": 0.009998506948094486
      }
     }
    },
@@ -179,8 +179,8 @@
    "status": "accumulating",
    "ready": false,
    "point": {
-    "goals_dev_diff": -0.00636956348280265,
-    "logloss_1x2_diff": -0.0013670393561073144,
+    "goals_dev_diff": -0.006369563482802651,
+    "logloss_1x2_diff": -0.0013670393561073149,
     "fallback_share": 0.0
    },
    "family": "xg",
