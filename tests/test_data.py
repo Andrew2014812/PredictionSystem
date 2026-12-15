@@ -65,3 +65,25 @@ def test_two_digit_years_and_season():
     m = normalise(pd.DataFrame([raw_row("E0", "09/08/21", "A", "B", 1, 0),
                                 raw_row("E0", "09/02/22", "A", "B", 1, 0)]))
     assert list(m["season"]) == [2021, 2021]
+
+ 
+def test_crewe_salford_football_data_fixture_is_corrected_to_league_two():
+    raw = pd.DataFrame([raw_row("E2", "17/12/2026", "Crewe", "Salford", time="20:00")])
+    row = normalise(raw).iloc[0]
+    assert row["league"] == "E3"
+    assert row["country"] == "England"
+    assert row["match_id"] == "E3-20261217-crewe-salford"
+
+
+def test_crewe_salford_league_override_is_narrow_and_deduplicates_sources():
+    raw = pd.DataFrame([
+        raw_row("E2", "17/12/2026", "Crewe", "Salford", time="20:00"),
+        raw_row("E3", "17/12/2026", "Crewe", "Salford", time="20:00"),
+        raw_row("E2", "18/12/2026", "Crewe", "Salford", time="20:00"),
+        raw_row("E2", "17/12/2026", "Crewe", "Other", time="20:00"),
+    ])
+    normalised = normalise(raw)
+    assert normalised["league"].tolist() == ["E3", "E3", "E2", "E2"]
+    out = deduplicate(normalised)
+    assert len(out) == 3
+    assert len(out.loc[out["match_id"] == "E3-20261217-crewe-salford"]) == 1
