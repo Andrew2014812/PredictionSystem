@@ -116,6 +116,19 @@ def normalise(raw: pd.DataFrame) -> pd.DataFrame:
     df["home_team"] = raw["HomeTeam"].astype(str).str.strip().replace(CLUB_RENAMES)
     df["away_team"] = raw["AwayTeam"].astype(str).str.strip().replace(CLUB_RENAMES)
 
+    for src, dst in STAT_COLUMNS.items():
+        if src in raw.columns:
+            df[dst] = raw[src] if dst == "result" else pd.to_numeric(raw[src], errors="coerce")
+        else:
+            df[dst] = np.nan
+    for dst, candidates in ODDS_SOURCES.items():
+        df[dst] = _pick_first(raw, candidates)
+    df["odds_ah_line"] = _pick_first(raw, AH_LINE_SOURCES)
+    # Odds of 1.0 or less are data errors, not prices.
+    for col in ODDS_SOURCES:
+        df.loc[df[col] <= 1.0, col] = np.nan
+
+    df = df.loc[df["date"].notna()].copy()
     # Correct only explicitly verified source misclassifications, before country, season and
     # match_id are derived. This makes an E2 source row share the canonical E3 identity with
     # the correctly classified API fixture, so normal deduplication keeps a single match.
@@ -130,19 +143,6 @@ def normalise(raw: pd.DataFrame) -> pd.DataFrame:
         ])
         df["league"] = corrected_leagues
 
-    for src, dst in STAT_COLUMNS.items():
-        if src in raw.columns:
-            df[dst] = raw[src] if dst == "result" else pd.to_numeric(raw[src], errors="coerce")
-        else:
-            df[dst] = np.nan
-    for dst, candidates in ODDS_SOURCES.items():
-        df[dst] = _pick_first(raw, candidates)
-    df["odds_ah_line"] = _pick_first(raw, AH_LINE_SOURCES)
-    # Odds of 1.0 or less are data errors, not prices.
-    for col in ODDS_SOURCES:
-        df.loc[df[col] <= 1.0, col] = np.nan
-
-    df = df.loc[df["date"].notna()].copy()
     df["played"] = df["home_goals"].notna() & df["away_goals"].notna()
     goal_diff = df["home_goals"] - df["away_goals"]
     df["result"] = np.where(~df["played"], None,
