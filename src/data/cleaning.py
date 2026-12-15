@@ -93,6 +93,14 @@ def _parse_dates(values: pd.Series) -> pd.Series:
 # FC Edinburgh is the 2022/23 name of Edinburgh City (Scotland), so the club's Elo and form restarted in 2023.
 CLUB_RENAMES = {"FC Edinburgh": "Edinburgh City"}
 
+# Verified one-off Football-Data division correction. The 17 Dec 2026 Crewe Alexandra –
+# Salford City fixture is an EFL League Two match (E3), but fixtures.csv lists it as E2.
+# Keep this exact-match override narrow: other E2 fixtures and dates must remain untouched.
+# Verified against the published fixture listing on 15 Dec 2026.
+KNOWN_FIXTURE_LEAGUE_OVERRIDES = {
+    ("E2", "2026-12-17", "crewe", "salford"): "E3",
+}
+
 
 def normalise(raw: pd.DataFrame) -> pd.DataFrame:
     """Convert a raw Football-Data frame (results or fixtures) to canonical form."""
@@ -121,6 +129,20 @@ def normalise(raw: pd.DataFrame) -> pd.DataFrame:
         df.loc[df[col] <= 1.0, col] = np.nan
 
     df = df.loc[df["date"].notna()].copy()
+    # Correct only explicitly verified source misclassifications, before country, season and
+    # match_id are derived. This makes an E2 source row share the canonical E3 identity with
+    # the correctly classified API fixture, so normal deduplication keeps a single match.
+    league_keys = [
+        (league, day.strftime("%Y-%m-%d"), slug(home), slug(away))
+        for league, day, home, away in zip(df["league"], df["date"], df["home_team"], df["away_team"])
+    ]
+    corrected_leagues = [KNOWN_FIXTURE_LEAGUE_OVERRIDES.get(key, key[0]) for key in league_keys]
+    if corrected_leagues != df["league"].tolist():
+        log.warning("corrected known Football-Data league assignment(s): %s", [
+            (key, target) for key, target in zip(league_keys, corrected_leagues) if target != key[0]
+        ])
+        df["league"] = corrected_leagues
+
     df["played"] = df["home_goals"].notna() & df["away_goals"].notna()
     goal_diff = df["home_goals"] - df["away_goals"]
     df["result"] = np.where(~df["played"], None,
