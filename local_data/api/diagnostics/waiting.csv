@@ -7,3 +7,7 @@ date,league,home_team,away_team,match_id,waiting_predictions,waiting_markets,rea
 2026-12-13,N1,Twente,Sparta Rotterdam,N1-20261213-twente-sparta-rotterdam,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5",no result from any source yet,,False,False,,2027-01-03
 2026-12-13,SC0,Celtic,Hibernian,SC0-20261213-celtic-hibernian,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_-2.5, TOTAL_2.5",no result from any source yet,,False,False,,2027-01-03
 2026-12-13,SC0,St Johnstone,Rangers,SC0-20261213-st-johnstone-rangers,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5",no result from any source yet,,False,False,,2027-01-03
+2026-12-15,E1,Barnsley,Milton Keynes Dons,E1-20261215-barnsley-milton-keynes-dons,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_+0.5, TOTAL_2.5, TOTAL_3.5",no result from any source yet,,False,False,,2027-01-05
+2026-12-15,E1,Doncaster,Oxford,E1-20261215-doncaster-oxford,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",no result from any source yet,,False,False,,2027-01-05
+2026-12-15,E1,Peterboro,Notts County,E1-20261215-peterboro-notts-county,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_1.5, TOTAL_2.5",no result from any source yet,,False,False,,2027-01-05
+2026-12-15,E2,Colchester,Port Vale,E2-20261215-colchester-port-vale,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_1.5, TOTAL_2.5",no result from any source yet,,False,False,,2027-01-05

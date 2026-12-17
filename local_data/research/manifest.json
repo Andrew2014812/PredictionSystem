@@ -1125,6 +1125,22 @@
    "results_appended": 7,
    "errors": {},
    "seconds": 3.82
+  },
+  {
+   "run_id": "20261217T072404.924077Z",
+   "now_uk": "2026-12-17 07:24:04.924045",
+   "code_sha": "464806011a5df3b2ee70338f1c4ab865eed9b57d",
+   "upcoming_matches": 162,
+   "rows_appended": 994,
+   "rows_total": 29014,
+   "chain_head": "b2a7af54796c3f0f0b1757e8589f2a73b56b1b4d69bf6958167c4c4266e6312d",
+   "files": {
+    "shadow_results/20261217T072404.924077Z.parquet": "aeec477ce825b4ed9c2882bbbd6851da8ea4d7d8347b2f170707bb15e1319983",
+    "shadow_predictions/20261217T072404.924077Z.parquet": "787d439161a70046b06a3740409f6c5523cdb7d92ab5feb744f43799a4dac331"
+   },
+   "results_appended": 8,
+   "errors": {},
+   "seconds": 7.1
   }
  ],
  "decisions": {
