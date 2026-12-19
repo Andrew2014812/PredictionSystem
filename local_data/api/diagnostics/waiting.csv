@@ -11,3 +11,5 @@ date,league,home_team,away_team,match_id,waiting_predictions,waiting_markets,rea
 2026-12-15,E1,Doncaster,Oxford,E1-20261215-doncaster-oxford,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",no result from any source yet,,False,False,,2027-01-05
 2026-12-15,E1,Peterboro,Notts County,E1-20261215-peterboro-notts-county,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_1.5, TOTAL_2.5",no result from any source yet,,False,False,,2027-01-05
 2026-12-15,E2,Colchester,Port Vale,E2-20261215-colchester-port-vale,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_1.5, TOTAL_2.5",no result from any source yet,,False,False,,2027-01-05
+2026-12-17,E2,Crewe,Salford,E2-20261217-crewe-salford,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",no result from any source yet,,False,False,,2027-01-07
+2026-12-17,E3,Crewe,Salford,E3-20261217-crewe-salford,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-07
