@@ -1,6 +1,6 @@
 date,league,home_team,away_team,match_id,waiting_predictions,waiting_markets,reason,api_football_status,api_football_result,football_data_result,moved_to,void_after
 2026-12-01,SC1,Morton,Ayr,SC1-20261201-morton-ayr,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5",same pairing on 2026-10-24 (moved match),,False,False,2026-10-24,2026-12-22
-2026-12-05,G1,Olympiakos,AEK,G1-20261205-olympiakos-aek,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,,2026-12-26
+2026-12-05,G1,Olympiakos,AEK,G1-20261205-olympiakos-aek,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",postponed (API-Football PST),PST,False,False,2026-12-23,2026-12-26
 2026-12-06,N1,Den Haag,Excelsior,N1-20261206-den-haag-excelsior,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_+0.5, TOTAL_2.5",postponed (API-Football PST),PST,False,False,,2026-12-27
 2026-12-09,SP1,Vallecano,Ath Bilbao,SP1-20261209-vallecano-ath-bilbao,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,2026-10-10,2026-12-30
 2026-12-12,SC3,Stranraer,Forfar,SC3-20261212-stranraer-forfar,9,"1X2, BTTS, CORNERS_8.5, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_-2.5, TOTAL_2.5",postponed (API-Football PST),PST,False,False,,2027-01-02
@@ -13,3 +13,16 @@ date,league,home_team,away_team,match_id,waiting_predictions,waiting_markets,rea
 2026-12-15,E2,Colchester,Port Vale,E2-20261215-colchester-port-vale,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_1.5, TOTAL_2.5",no result from any source yet,,False,False,,2027-01-05
 2026-12-17,E2,Crewe,Salford,E2-20261217-crewe-salford,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",no result from any source yet,,False,False,,2027-01-07
 2026-12-17,E3,Crewe,Salford,E3-20261217-crewe-salford,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-07
+2026-12-18,B1,Antwerp,Oud-Heverlee Leuven,B1-20261218-antwerp-oud-heverlee-leuven,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-08
+2026-12-18,D1,Bayern Munich,Werder Bremen,D1-20261218-bayern-munich-werder-bremen,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-08
+2026-12-18,D2,Cottbus,Holstein Kiel,D2-20261218-cottbus-holstein-kiel,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-08
+2026-12-18,D2,Nurnberg,Osnabruck,D2-20261218-nurnberg-osnabruck,2,"CORNERS_8.5, CORNERS_9.5","result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-08
+2026-12-18,E1,West Brom,Sheffield United,E1-20261218-west-brom-sheffield-united,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-08
+2026-12-18,E2,Cambridge,Stevenage,E2-20261218-cambridge-stevenage,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-08
+2026-12-18,I1,Frosinone,Lazio,I1-20261218-frosinone-lazio,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-08
+2026-12-18,I1,Lecce,Inter,I1-20261218-lecce-inter,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-08
+2026-12-18,I2,Verona,Cremonese,I2-20261218-verona-cremonese,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-08
+2026-12-18,N1,Telstar,Willem II,N1-20261218-telstar-willem-ii,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-08
+2026-12-18,SC1,Queens Park,Raith Rvs,SC1-20261218-queens-park-raith-rvs,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-08
+2026-12-18,T1,Amedspor,Goztep,T1-20261218-amedspor-goztep,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-08
+2026-12-18,T1,Kasimpasa,Fenerbahce,T1-20261218-kasimpasa-fenerbahce,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-08
