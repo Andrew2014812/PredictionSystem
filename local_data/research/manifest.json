@@ -1284,6 +1284,22 @@
    "results_appended": 0,
    "errors": {},
    "seconds": 3.87
+  },
+  {
+   "run_id": "20261227T072215.401580Z",
+   "now_uk": "2026-12-27 07:22:15.401551",
+   "code_sha": "08a5b53f8df9e422bc1b5358a18686b34620ac9a",
+   "upcoming_matches": 76,
+   "rows_appended": 853,
+   "rows_total": 35630,
+   "chain_head": "f9b0a6dd22cbbe0dc92c95ad0c770fa662933388cfa225fb002f899b143203c9",
+   "files": {
+    "shadow_results/20261227T072215.401580Z.parquet": "936b7767899d09b18061f98925468f10d08616e9e8ee4904e0e097a1fc5a7a31",
+    "shadow_predictions/20261227T072215.401580Z.parquet": "aa215392a77cdb37bb44848751f80d68dceafee3e360b3100dd0893004c2f4e7"
+   },
+   "results_appended": 62,
+   "errors": {},
+   "seconds": 3.53
   }
  ],
  "decisions": {
@@ -1382,6 +1398,53 @@
    "freeze_sha": "24039db5ed13051dc8a9a7bfa0a04ac61667ed17",
    "criterion": "C1: 95 % ДИ gap(p') содержит 0; C2: парный ДИ |gap(p')| - |gap(pc)| < 0; C3: Холм по H1, H2",
    "decided_at_uk": "2026-12-08 11:56:03.883235"
+  },
+  "risk_market_probability@v1": {
+   "n": 1009,
+   "min_n": 1000,
+   "unit": "рассчитанных Risk с полной книгой",
+   "information_fraction": 1.009,
+   "status": "ready",
+   "ready": true,
+   "point": {
+    "gap_market": -0.002753844267623316,
+    "gap_model": 0.03126496537016849
+   },
+   "test": {
+    "gap_market": {
+     "gap": -0.002753844267623316,
+     "ci95": [
+      -0.030685420011966426,
+      0.02606098857184994
+     ],
+     "mean_p": 0.27673079398807543,
+     "hit_rate": 0.2794846382556987
+    },
+    "gap_model": {
+     "gap": 0.03126496537016849,
+     "ci95": [
+      0.003105840870393956,
+      0.06045547414996778
+     ],
+     "mean_p": 0.31074960362586723,
+     "hit_rate": 0.2794846382556987
+    },
+    "abs_gap_diff": {
+     "diff": -0.028511121102545174,
+     "ci95": [
+      -0.036078038317087134,
+      0.027485321367701945
+     ],
+     "p": 0.324
+    },
+    "passed": false
+   },
+   "p_for_holm": 0.324,
+   "family": "risk",
+   "prereg": "experiments/v6_2/risk/results/preregistration.json",
+   "freeze_sha": "8525b600367c109d2ffa7c19a2ac74fc41fac838",
+   "criterion": "95 % ДИ gap(рынок) содержит 0 и парный ДИ |gap(рынок)| - |gap(модель)| < 0",
+   "decided_at_uk": "2026-12-27 07:22:15.401551"
   }
  },
  "family_decisions": {
