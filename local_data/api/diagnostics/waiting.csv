@@ -1,5 +1,4 @@
 date,league,home_team,away_team,match_id,waiting_predictions,waiting_markets,reason,api_football_status,api_football_result,football_data_result,moved_to,void_after
-2026-12-06,N1,Den Haag,Excelsior,N1-20261206-den-haag-excelsior,9,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_+0.5, TOTAL_2.5",postponed (API-Football PST),PST,False,False,,2026-12-27
 2026-12-09,SP1,Vallecano,Ath Bilbao,SP1-20261209-vallecano-ath-bilbao,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,2026-10-10,2026-12-30
 2026-12-12,SC3,Stranraer,Forfar,SC3-20261212-stranraer-forfar,9,"1X2, BTTS, CORNERS_8.5, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_-2.5, TOTAL_2.5",postponed (API-Football PST),PST,False,False,,2027-01-02
 2026-12-13,N1,Twente,Sparta Rotterdam,N1-20261213-twente-sparta-rotterdam,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5",no result from any source yet,,False,False,,2027-01-03
@@ -10,3 +9,66 @@ date,league,home_team,away_team,match_id,waiting_predictions,waiting_markets,rea
 2026-12-15,E1,Peterboro,Notts County,E1-20261215-peterboro-notts-county,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_1.5, TOTAL_2.5",no result from any source yet,,False,False,,2027-01-05
 2026-12-15,E2,Colchester,Port Vale,E2-20261215-colchester-port-vale,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_1.5, TOTAL_2.5",no result from any source yet,,False,False,,2027-01-05
 2026-12-17,E2,Crewe,Salford,E2-20261217-crewe-salford,8,"1X2, BTTS, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, TOTAL_2.5, TOTAL_3.5",no result from any source yet,,False,False,,2027-01-07
+2026-12-26,B1,Club Brugge,Charleroi,B1-20261226-club-brugge-charleroi,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,B1,Kortrijk,Cercle Brugge,B1-20261226-kortrijk-cercle-brugge,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,B1,Oud-Heverlee Leuven,Westerlo,B1-20261226-oud-heverlee-leuven-westerlo,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,B1,RAAL La Louviere,Beveren,B1-20261226-raal-la-louviere-beveren,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,B1,Standard,St. Gilloise,B1-20261226-standard-st-gilloise,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E0,Aston Villa,Leeds,E0-20261226-aston-villa-leeds,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E0,Everton,Sunderland,E0-20261226-everton-sunderland,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E0,Fulham,Brighton,E0-20261226-fulham-brighton,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E0,Hull,Liverpool,E0-20261226-hull-liverpool,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E0,Ipswich,Brentford,E0-20261226-ipswich-brentford,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E0,Newcastle,Man City,E0-20261226-newcastle-man-city,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E0,Tottenham,Bournemouth,E0-20261226-tottenham-bournemouth,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E1,Blackburn,Birmingham,E1-20261226-blackburn-birmingham,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E1,Bolton,Burnley,E1-20261226-bolton-burnley,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E1,Cardiff,Millwall,E1-20261226-cardiff-millwall,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E1,Charlton,Southampton,E1-20261226-charlton-southampton,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E1,Lincoln,West Brom,E1-20261226-lincoln-west-brom,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E1,Portsmouth,Watford,E1-20261226-portsmouth-watford,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E1,Preston,Derby,E1-20261226-preston-derby,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E1,QPR,Bristol City,E1-20261226-qpr-bristol-city,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E1,Sheffield United,Middlesbrough,E1-20261226-sheffield-united-middlesbrough,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E1,Stoke,Wrexham,E1-20261226-stoke-wrexham,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E1,West Ham,Norwich,E1-20261226-west-ham-norwich,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E1,Wolves,Swansea,E1-20261226-wolves-swansea,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E2,Bradford,Stockport,E2-20261226-bradford-stockport,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E2,Burton,Sheffield Weds,E2-20261226-burton-sheffield-weds,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E2,Doncaster,Wigan,E2-20261226-doncaster-wigan,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E2,Huddersfield,Blackpool,E2-20261226-huddersfield-blackpool,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E2,Leicester,AFC Wimbledon,E2-20261226-leicester-afc-wimbledon,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E2,Luton,Bromley,E2-20261226-luton-bromley,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E2,Mansfield,Barnsley,E2-20261226-mansfield-barnsley,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E2,Milton Keynes Dons,Leyton Orient,E2-20261226-milton-keynes-dons-leyton-orient,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E2,Notts County,Cambridge,E2-20261226-notts-county-cambridge,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E2,Oxford,Plymouth,E2-20261226-oxford-plymouth,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E2,Peterboro,Wycombe,E2-20261226-peterboro-wycombe,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E2,Stevenage,Reading,E2-20261226-stevenage-reading,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E3,Barnet,Colchester,E3-20261226-barnet-colchester,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E3,Bristol Rvs,Walsall,E3-20261226-bristol-rvs-walsall,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E3,Cheltenham,Port Vale,E3-20261226-cheltenham-port-vale,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E3,Chesterfield,Northampton,E3-20261226-chesterfield-northampton,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E3,Crawley Town,Gillingham,E3-20261226-crawley-town-gillingham,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E3,Exeter,Newport County,E3-20261226-exeter-newport-county,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E3,Fleetwood Town,Crewe,E3-20261226-fleetwood-town-crewe,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E3,Oldham,York,E3-20261226-oldham-york,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E3,Rotherham,Rochdale,E3-20261226-rotherham-rochdale,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E3,Salford,Grimsby,E3-20261226-salford-grimsby,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E3,Shrewsbury,Swindon,E3-20261226-shrewsbury-swindon,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,E3,Tranmere,Accrington,E3-20261226-tranmere-accrington,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,I2,Avellino,Juve Stabia,I2-20261226-avellino-juve-stabia,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,SC0,Celtic,Motherwell,SC0-20261226-celtic-motherwell,2,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,SC0,Dundee,St Mirren,SC0-20261226-dundee-st-mirren,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,SC0,Falkirk,Dundee United,SC0-20261226-falkirk-dundee-united,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,SC0,Kilmarnock,Rangers,SC0-20261226-kilmarnock-rangers,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,SC0,St Johnstone,Aberdeen,SC0-20261226-st-johnstone-aberdeen,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,SC1,Dunfermline,Raith Rvs,SC1-20261226-dunfermline-raith-rvs,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,SC1,Livingston,Stenhousemuir,SC1-20261226-livingston-stenhousemuir,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,SC1,Partick,Queens Park,SC1-20261226-partick-queens-park,2,"CORNERS_8.5, CORNERS_9.5","result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,SC2,Cove Rangers,Peterhead,SC2-20261226-cove-rangers-peterhead,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,SC2,East Kilbride,Queen of Sth,SC2-20261226-east-kilbride-queen-of-sth,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,SC2,Hamilton,Airdrie Utd,SC2-20261226-hamilton-airdrie-utd,9,"1X2, BTTS, CORNERS_8.5, CORNERS_9.5, DOUBLE_CHANCE, EXACT_SCORE, HANDICAP_+0.5, TOTAL_2.5, TOTAL_3.5",no result from any source yet,,False,False,,2027-01-16
+2026-12-26,SC3,Dumbarton,Clyde,SC3-20261226-dumbarton-clyde,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,SC3,Kelty Hearts,Stirling,SC3-20261226-kelty-hearts-stirling,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
+2026-12-26,SC3,Spartans,Edinburgh City,SC3-20261226-spartans-edinburgh-city,1,CORNERS_9.5,"result known, waiting for corner statistics (Football-Data)",,True,False,,2027-01-16
