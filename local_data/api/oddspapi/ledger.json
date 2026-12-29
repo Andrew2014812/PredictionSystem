@@ -10,16 +10,10 @@
   "language_name",
   "subscriptions"
  ],
- "checked_at": "2026-12-28T08:17:07",
+ "checked_at": "2026-12-29T08:25:21",
  "month": "2026-12",
- "month_credits": 163,
+ "month_credits": 166,
  "requests": {
-  "fixtures|all|2026-11-18|2026-11-22": {
-   "at": "2026-11-18T08:37:10",
-   "cost": 1,
-   "items": 2257,
-   "status": "200"
-  },
   "fixtures|all|2026-11-19|2026-11-23": {
    "at": "2026-11-19T08:52:43",
    "cost": 1,
@@ -252,6 +246,12 @@
    "at": "2026-12-28T08:17:07",
    "cost": 1,
    "items": 426,
+   "status": "200"
+  },
+  "fixtures|all|2026-12-29|2027-01-02": {
+   "at": "2026-12-29T08:25:21",
+   "cost": 1,
+   "items": 436,
    "status": "200"
   },
   "historical|id1000000872478706": {
@@ -1394,6 +1394,12 @@
    "items": 43,
    "status": "200"
   },
+  "odds-by-tournaments|bet365|18,238,17|2026-12-29": {
+   "at": "2026-12-29T08:25:21",
+   "cost": 1,
+   "items": 51,
+   "status": "200"
+  },
   "odds-by-tournaments|bet365|18,24,25|2026-12-19": {
    "at": "2026-12-19T06:23:29",
    "cost": 1,
@@ -1750,6 +1756,12 @@
   },
   "odds-by-tournaments|bet365|24,25,36|2026-12-28": {
    "at": "2026-12-28T08:17:07",
+   "cost": 1,
+   "items": 60,
+   "status": "200"
+  },
+  "odds-by-tournaments|bet365|24,25,36|2026-12-29": {
+   "at": "2026-12-29T08:25:21",
    "cost": 1,
    "items": 60,
    "status": "200"
