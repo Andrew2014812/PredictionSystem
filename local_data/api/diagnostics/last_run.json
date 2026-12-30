@@ -1,71 +1,84 @@
 {
-  "started_at": "2026-12-29T08:25:17",
-  "finished_at": "2026-12-29T08:27:05",
+  "started_at": "2026-12-30T07:59:59",
+  "finished_at": "2026-12-30T08:02:04",
   "sources": {
     "api_football": {
       "counts": {
         "requests": 3,
-        "returned": 309,
-        "in_leagues": 58,
-        "matched": 58,
-        "finished": 3,
-        "new_results": 3
+        "returned": 240,
+        "in_leagues": 55,
+        "matched": 55,
+        "finished": 41,
+        "new_results": 41
       },
       "http": {
         "200": 3
       },
       "skipped": {
-        "not one of our leagues": 251
+        "not one of our leagues": 185
       },
       "errors": [],
       "info": {
         "days_asked": [
-          "2026-12-28",
           "2026-12-29",
-          "2026-12-30"
+          "2026-12-30",
+          "2026-12-31"
         ],
         "catch_up_days": [],
         "left": "97"
       },
-      "seconds": 0.5,
-      "leagues_updated": [
-        "P1"
-      ]
-    },
-    "oddspapi": {
-      "counts": {
-        "requests": 4,
-        "free": 1,
-        "billable": 3,
-        "returned": 436,
-        "in_leagues": 87,
-        "matched": 87,
-        "quotes_new": 4363,
-        "quotes_updated": 1792,
-        "matches_asked": 2,
-        "matches_priced": 87
-      },
-      "http": {
-        "200": 4
-      },
-      "skipped": {
-        "not one of our leagues": 349
-      },
-      "errors": [],
-      "info": {
-        "leagues_without_tournament": [],
-        "left": "?",
-        "billable_this_run": 3,
-        "quota_exhausted": false
-      },
-      "seconds": 4.1,
+      "seconds": 1.2,
       "leagues_updated": [
         "E0",
         "E1",
         "E2",
         "E3",
+        "P1"
+      ]
+    },
+    "oddspapi": {
+      "counts": {
+        "requests": 7,
+        "free": 1,
+        "billable": 6,
+        "returned": 621,
+        "in_leagues": 102,
+        "matched": 102,
+        "quotes_new": 5909,
+        "quotes_updated": 2009,
+        "matches_asked": 5,
+        "matches_priced": 102
+      },
+      "http": {
+        "200": 7
+      },
+      "skipped": {
+        "not one of our leagues": 517,
+        "already started": 2
+      },
+      "errors": [],
+      "info": {
+        "leagues_without_tournament": [],
+        "left": "?",
+        "billable_this_run": 6,
+        "quota_exhausted": false
+      },
+      "seconds": 7.8,
+      "leagues_updated": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "F1",
+        "F2",
+        "I1",
         "P1",
-        "SC0"
+        "SC0",
+        "SC1",
+        "SC2",
+        "SC3",
+        "SP1",
+        "SP2"
       ]
     },
     "the_odds_api": {
@@ -84,10 +97,9 @@
     "football_data": {
       "counts": {
         "requests": 22,
-        "files": 11,
+        "files_unchanged": 21,
         "season_played": 3294,
-        "new_results": 84,
-        "files_unchanged": 10
+        "new_results": 0
       },
       "http": {
         "200": 22
@@ -99,7 +111,7 @@
           "E0": {
             "rows": 170,
             "played": 170,
-            "new_results": 10,
+            "new_results": 0,
             "last_date": "27/12/2026",
             "stats": {
               "goals": true,
@@ -127,7 +139,7 @@
           "E1": {
             "rows": 276,
             "played": 276,
-            "new_results": 12,
+            "new_results": 0,
             "last_date": "26/12/2026",
             "stats": {
               "goals": true,
@@ -155,7 +167,7 @@
           "E2": {
             "rows": 244,
             "played": 244,
-            "new_results": 12,
+            "new_results": 0,
             "last_date": "26/12/2026",
             "stats": {
               "goals": true,
@@ -183,7 +195,7 @@
           "E3": {
             "rows": 250,
             "played": 250,
-            "new_results": 12,
+            "new_results": 0,
             "last_date": "26/12/2026",
             "stats": {
               "goals": true,
@@ -211,7 +223,7 @@
           "SC0": {
             "rows": 117,
             "played": 117,
-            "new_results": 6,
+            "new_results": 0,
             "last_date": "27/12/2026",
             "stats": {
               "goals": true,
@@ -239,7 +251,7 @@
           "SC1": {
             "rows": 99,
             "played": 99,
-            "new_results": 3,
+            "new_results": 0,
             "last_date": "26/12/2026",
             "stats": {
               "goals": true,
@@ -267,7 +279,7 @@
           "SC2": {
             "rows": 100,
             "played": 100,
-            "new_results": 3,
+            "new_results": 0,
             "last_date": "26/12/2026",
             "stats": {
               "goals": true,
@@ -295,7 +307,7 @@
           "SC3": {
             "rows": 94,
             "played": 94,
-            "new_results": 3,
+            "new_results": 0,
             "last_date": "26/12/2026",
             "stats": {
               "goals": true,
@@ -407,7 +419,7 @@
           "I2": {
             "rows": 190,
             "played": 190,
-            "new_results": 10,
+            "new_results": 0,
             "last_date": "27/12/2026",
             "stats": {
               "goals": true,
@@ -575,7 +587,7 @@
           "B1": {
             "rows": 144,
             "played": 144,
-            "new_results": 9,
+            "new_results": 0,
             "last_date": "27/12/2026",
             "stats": {
               "goals": true,
@@ -603,7 +615,7 @@
           "P1": {
             "rows": 138,
             "played": 138,
-            "new_results": 4,
+            "new_results": 0,
             "last_date": "28/12/2026",
             "stats": {
               "goals": true,
@@ -686,29 +698,17 @@
           }
         }
       },
-      "seconds": 20.4,
-      "leagues_updated": [
-        "B1",
-        "E0",
-        "E1",
-        "E2",
-        "E3",
-        "I2",
-        "P1",
-        "SC0",
-        "SC1",
-        "SC2",
-        "SC3"
-      ]
+      "seconds": 30.9,
+      "leagues_updated": []
     },
     "predictions": {
       "counts": {
-        "settled_now": 118,
+        "settled_now": 327,
         "voided_now": 0,
-        "settled_matches": 84,
-        "settled_main": 4,
-        "settled_risk": 6,
-        "settled_market": 108,
+        "settled_matches": 41,
+        "settled_main": 41,
+        "settled_risk": 40,
+        "settled_market": 246,
         "settled_push": 0
       },
       "http": {},
@@ -722,7 +722,7 @@
           "postponed / cancelled": 1
         },
         "clubs_without_history": [],
-        "shadow_rows": 1044,
+        "shadow_rows": 1194,
         "shadow_errors": 0,
         "history_checks": "all passed",
         "data_checks": {
@@ -735,24 +735,24 @@
     }
   },
   "timing_seconds": {
-    "football_data": 20.4,
-    "api_football": 0.5,
-    "oddspapi": 4.1,
+    "football_data": 30.9,
+    "api_football": 1.2,
+    "oddspapi": 7.8,
     "the_odds_api": 0.0,
-    "features": 55.7,
+    "features": 57.1,
     "settlement": 4.9,
     "history_repair": 2.3,
-    "predictions": 1.7,
-    "shadow": 7.4,
-    "checks": 4.6,
-    "total": 108.1
+    "predictions": 1.8,
+    "shadow": 7.7,
+    "checks": 4.7,
+    "total": 124.8
   },
   "lines": [
-    "Football-Data: 22 requests (22 answered OK) · 11 files downloaded · 10 files unchanged · 3,294 played matches in the season files · 84 new results · 11 leagues updated · 20 s",
-    "API-Football: 3 requests (3 answered OK) · 309 fixtures returned · 58 in our leagues · 58 matched · 3 finished · 3 new results · 1 leagues updated · skipped: 251 not one of our leagues · 97 left",
-    "OddsPapi: 4 requests (4 answered OK) · 3 billable · 436 fixtures returned · 87 in our leagues · 87 matched · 2 matches asked · 87 with real prices · 4,363 new quotes · 1,792 updated quotes · 6 leagues updated · skipped: 349 not one of our leagues · ? left · 4 s",
+    "Football-Data: 22 requests (22 answered OK) · 21 files unchanged · 3,294 played matches in the season files · 31 s",
+    "API-Football: 3 requests (3 answered OK) · 240 fixtures returned · 55 in our leagues · 55 matched · 41 finished · 41 new results · 5 leagues updated · skipped: 185 not one of our leagues · 97 left · 1 s",
+    "OddsPapi: 7 requests (7 answered OK) · 6 billable · 621 fixtures returned · 102 in our leagues · 102 matched · 5 matches asked · 102 with real prices · 5,909 new quotes · 2,009 updated quotes · 14 leagues updated · skipped: 517 not one of our leagues, 2 already started · ? left · 8 s",
     "The Odds API: off (stored prices still used) · 79 left",
-    "Predictions: 118 predictions settled · on 84 matches: Main 4, Risk 6, market forecasts 108, refunds 0 · history checks: all passed · 9 past matches still waiting for a result · waiting: 8 no result yet, 1 waiting for corner statistics, 1 postponed / cancelled · 1044 research shadow rows",
-    "Timing: Football-Data 20 s · API-Football 0 s · OddsPapi 4 s · The Odds API 0 s · features 56 s · settlement 5 s · history repair 2 s · Predictions 2 s · research shadows 7 s · checks 5 s · total 1.8 min"
+    "Predictions: 327 predictions settled · on 41 matches: Main 41, Risk 40, market forecasts 246, refunds 0 · history checks: all passed · 9 past matches still waiting for a result · waiting: 8 no result yet, 1 waiting for corner statistics, 1 postponed / cancelled · 1194 research shadow rows",
+    "Timing: Football-Data 31 s · API-Football 1 s · OddsPapi 8 s · The Odds API 0 s · features 57 s · settlement 5 s · history repair 2 s · Predictions 2 s · research shadows 8 s · checks 5 s · total 2.1 min"
   ]
 }
