@@ -10,9 +10,9 @@
   "language_name",
   "subscriptions"
  ],
- "checked_at": "2027-01-01T08:30:22",
+ "checked_at": "2027-01-02T07:50:11",
  "month": "2027-01",
- "month_credits": 6,
+ "month_credits": 12,
  "requests": {
   "fixtures|all|2026-11-23|2026-11-27": {
    "at": "2026-11-23T09:11:47",
@@ -246,6 +246,12 @@
    "at": "2027-01-01T08:30:22",
    "cost": 1,
    "items": 828,
+   "status": "200"
+  },
+  "fixtures|all|2027-01-02|2027-01-06": {
+   "at": "2027-01-02T07:50:11",
+   "cost": 1,
+   "items": 809,
    "status": "200"
   },
   "odds-by-tournaments|bet365|17,18,38|2026-12-24": {
@@ -584,6 +590,12 @@
    "items": 37,
    "status": "200"
   },
+  "odds-by-tournaments|bet365|209,34,182|2027-01-02": {
+   "at": "2027-01-02T07:50:11",
+   "cost": 1,
+   "items": 31,
+   "status": "200"
+  },
   "odds-by-tournaments|bet365|209,37,238|2026-12-05": {
    "at": "2026-12-05T09:11:35",
    "cost": 1,
@@ -612,6 +624,12 @@
    "at": "2026-12-21T07:21:31",
    "cost": 1,
    "items": 5,
+   "status": "200"
+  },
+  "odds-by-tournaments|bet365|23,17,36|2027-01-02": {
+   "at": "2027-01-02T07:50:11",
+   "cost": 1,
+   "items": 45,
    "status": "200"
   },
   "odds-by-tournaments|bet365|23,182,24|2026-12-13": {
@@ -728,6 +746,12 @@
    "items": 9,
    "status": "200"
   },
+  "odds-by-tournaments|bet365|238|2027-01-02": {
+   "at": "2027-01-02T07:50:11",
+   "cost": 1,
+   "items": 4,
+   "status": "200"
+  },
   "odds-by-tournaments|bet365|24,25,36|2026-12-04": {
    "at": "2026-12-04T02:03:09",
    "cost": 1,
@@ -816,6 +840,12 @@
    "at": "2026-12-14T15:47:39",
    "cost": 1,
    "items": 25,
+   "status": "200"
+  },
+  "odds-by-tournaments|bet365|25,206,207|2027-01-02": {
+   "at": "2027-01-02T07:50:11",
+   "cost": 1,
+   "items": 16,
    "status": "200"
   },
   "odds-by-tournaments|bet365|25,206,209|2026-12-12": {
@@ -1152,6 +1182,12 @@
    "at": "2026-12-19T06:23:29",
    "cost": 1,
    "items": 49,
+   "status": "200"
+  },
+  "odds-by-tournaments|bet365|8,54,24|2027-01-02": {
+   "at": "2027-01-02T07:50:11",
+   "cost": 1,
+   "items": 38,
    "status": "200"
   },
   "odds-by-tournaments|bet365|8,54,36|2026-12-17": {
